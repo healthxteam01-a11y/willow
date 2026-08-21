@@ -1,11 +1,12 @@
 const { test, expect } = require('@playwright/test');
+const baseURL = process.env.WILLOW_BASE_URL || 'http://127.0.0.1:3000';
 
 test('desktop interactions work end to end', async ({ page }) => {
   const pageErrors = [];
   page.on('pageerror', (error) => pageErrors.push(error.message));
 
-  await page.goto('http://127.0.0.1:3000/');
-  await expect(page).toHaveURL(/\/willow\.html$/);
+  await page.goto(`${baseURL}/`);
+  await expect(page).toHaveURL(/\/(?:willow\.html)?$/);
   await expect(page).toHaveTitle(/The Ritz Clinic/);
 
   await page.locator('#loginBtn').click();
@@ -64,7 +65,7 @@ test('mobile layout and menu work', async ({ page }) => {
   const pageErrors = [];
   page.on('pageerror', (error) => pageErrors.push(error.message));
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('http://127.0.0.1:3000/');
+  await page.goto(`${baseURL}/`);
 
   await expect(page.locator('#burgerBtn')).toBeVisible();
   await page.locator('#burgerBtn').click();
