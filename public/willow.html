@@ -1,0 +1,2737 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Ritz Clinic | ลดน้ำหนักอย่างมีหลักการทางการแพทย์ สำหรับผู้หญิง</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --forest: #6B5647;
+    --sage: #C3A896;
+    --ivory: #F5EFE6;
+    --plum: #A6816C;
+    --plum-deep: #8A6753;
+    --charcoal: #2B241F;
+    --line: rgba(107,86,71,0.16);
+  }
+  /* Customer app scope: blue-white style (dashboard + booking/chat/quiz/login modals) */
+  #dashboardView, #bookingModal, #chatModal, #quizModal, #doctorProfileModal, #infoModal{
+    --forest: #1D4ED8;
+    --sage: #BFDBFE;
+    --ivory: #F4F8FE;
+    --plum: #2563EB;
+    --plum-deep: #1E40AF;
+    --line: rgba(29,78,216,0.14);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Noto Sans Thai', sans-serif;
+    background:var(--ivory);
+    color:var(--charcoal);
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Noto Sans Thai', sans-serif;
+    font-weight:600;
+    letter-spacing:0.01em;
+  }
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 28px;}
+  .eyebrow{
+    font-size:13px;
+    letter-spacing:0.14em;
+    color:var(--plum);
+    font-weight:600;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:16px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px; height:1px;
+    background:var(--plum);
+    display:inline-block;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:15px 30px;
+    border-radius:999px;
+    font-weight:600;
+    font-size:15px;
+    cursor:pointer;
+    border:none;
+    transition:transform .25s ease, box-shadow .25s ease, background .25s ease;
+  }
+  .btn-primary{
+    background:var(--forest);
+    color:var(--ivory);
+    box-shadow:0 6px 20px rgba(31,58,46,0.22);
+  }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 10px 26px rgba(31,58,46,0.3); }
+  .btn-ghost{
+    background:transparent;
+    color:var(--forest);
+    border:1.5px solid var(--forest);
+  }
+  .btn-ghost:hover{ background:var(--forest); color:var(--ivory); }
+
+  /* NAV */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(251,247,240,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 28px; max-width:1180px; margin:0 auto;
+  }
+  .logo{
+    font-family:'Noto Sans Thai', sans-serif;
+    color:var(--forest);
+    display:flex; align-items:center; gap:10px;
+  }
+  .logo svg{width:28px; height:28px;}
+  .logo-text{
+    display:flex; flex-direction:column; line-height:1.1;
+    font-size:17px; font-weight:700; letter-spacing:0.04em;
+  }
+  .logo-text small{
+    font-size:9px; font-weight:600; letter-spacing:0.28em; color:var(--plum);
+  }
+  .nav-links{
+    display:flex; gap:36px; font-size:15px; font-weight:500; color:var(--charcoal);
+  }
+  .nav-links a{ position:relative; padding:4px 0; }
+  .nav-links a::after{
+    content:""; position:absolute; left:0; bottom:-2px; width:0; height:1.5px;
+    background:var(--plum); transition:width .25s ease;
+  }
+  .nav-links a:hover::after{ width:100%; }
+  .nav-cta{ display:flex; gap:14px; align-items:center; }
+  .nav-cta .btn{ padding:11px 22px; font-size:14px; }
+  .nav-right{ display:flex; align-items:center; gap:14px; }
+
+  .burger{
+    display:none; width:40px; height:40px; border-radius:10px; border:none;
+    background:transparent; cursor:pointer; flex-direction:column; align-items:center;
+    justify-content:center; gap:5px; flex-shrink:0;
+  }
+  .burger span{
+    display:block; width:22px; height:2px; background:var(--forest); border-radius:2px;
+    transition:transform .25s ease, opacity .25s ease;
+  }
+  .burger.open span:nth-child(1){ transform:translateY(7px) rotate(45deg); }
+  .burger.open span:nth-child(2){ opacity:0; }
+  .burger.open span:nth-child(3){ transform:translateY(-7px) rotate(-45deg); }
+
+  .mobile-menu{
+    position:fixed; inset:0; z-index:150; background:rgba(43,36,31,0.5);
+    opacity:0; visibility:hidden; transition:opacity .3s ease, visibility .3s ease;
+  }
+  .mobile-menu.open{ opacity:1; visibility:visible; }
+  .mobile-panel{
+    position:absolute; top:0; right:0; height:100%; width:min(78vw, 320px);
+    background:var(--ivory); padding:26px 26px 30px; box-shadow:-10px 0 30px rgba(43,36,31,0.2);
+    transform:translateX(100%); transition:transform .3s ease;
+    display:flex; flex-direction:column;
+  }
+  .mobile-menu.open .mobile-panel{ transform:translateX(0); }
+  .mobile-panel-top{ display:flex; justify-content:space-between; align-items:center; margin-bottom:30px; }
+  .mobile-panel-close{
+    width:36px; height:36px; border-radius:50%; border:none; background:rgba(107,86,71,0.08);
+    color:var(--forest); font-size:16px; cursor:pointer;
+  }
+  .mobile-panel nav.mp-links{ display:flex; flex-direction:column; gap:6px; margin-bottom:26px; }
+  .mobile-panel nav.mp-links a{
+    padding:13px 4px; font-size:16px; font-weight:600; color:var(--forest);
+    border-bottom:1px solid var(--line);
+  }
+  .mobile-panel .btn{ width:100%; justify-content:center; }
+  .mobile-panel .mp-ctas{ display:flex; flex-direction:column; gap:12px; margin-top:auto; }
+
+  /* HERO */
+  .hero{
+    position:relative;
+    padding:88px 0 60px;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    top:-120px; right:-160px;
+    width:520px; height:520px;
+    background:radial-gradient(circle, rgba(143,168,149,0.35), transparent 70%);
+    border-radius:50%;
+    z-index:0;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    gap:60px;
+    align-items:center;
+    position:relative;
+    z-index:1;
+  }
+  .hero h1{
+    font-size:clamp(38px, 5vw, 58px);
+    line-height:1.15;
+    color:var(--forest);
+    margin-bottom:22px;
+  }
+  .hero h1 em{
+    font-style:normal;
+    color:var(--plum);
+    position:relative;
+  }
+  .hero p.lead{
+    font-size:18px;
+    color:#4a4a46;
+    max-width:480px;
+    margin-bottom:30px;
+  }
+  .hero-ctas{ display:flex; gap:16px; align-items:center; margin-bottom:34px; flex-wrap:wrap;}
+  .stat-row{
+    display:flex; gap:34px; flex-wrap:wrap;
+  }
+  .stat-row .stat{ min-width:130px; }
+  .stat-row .num{
+    font-family:'Noto Sans Thai', sans-serif;
+    font-size:28px;
+    color:var(--forest);
+    font-weight:600;
+  }
+  .stat-row .label{ font-size:13px; color:#6b6b66; margin-top:2px; }
+
+  .hero-visual{
+    position:relative;
+    display:flex; justify-content:center; align-items:center;
+  }
+  .hero-card{
+    background:var(--forest);
+    border-radius:28px;
+    width:100%;
+    max-width:400px;
+    padding:38px 34px;
+    color:var(--ivory);
+    box-shadow:0 30px 60px -20px rgba(31,58,46,0.5);
+    position:relative;
+  }
+  .hero-card .tag{
+    display:inline-block;
+    background:rgba(251,247,240,0.12);
+    padding:6px 14px;
+    border-radius:999px;
+    font-size:12px;
+    letter-spacing:0.06em;
+    margin-bottom:22px;
+  }
+  .hero-card h3{ font-size:20px; margin-bottom:6px; font-weight:500;}
+  .hero-card p{ font-size:13.5px; color:rgba(251,247,240,0.72); margin-bottom:26px;}
+  .slider-block{ margin-bottom:20px; }
+  .slider-block .row{ display:flex; justify-content:space-between; font-size:13px; color:rgba(251,247,240,0.65); margin-bottom:10px;}
+  .slider-block .value{ font-family:'Noto Sans Thai', sans-serif; font-size:26px; color:var(--sage);}
+  input[type=range]{
+    -webkit-appearance:none; width:100%; height:4px;
+    background:rgba(251,247,240,0.25); border-radius:4px; outline:none;
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none; width:20px; height:20px; border-radius:50%;
+    background:var(--sage); cursor:pointer; border:3px solid var(--forest);
+    box-shadow:0 0 0 2px var(--sage);
+  }
+  .result-box{
+    background:rgba(251,247,240,0.08);
+    border:1px solid rgba(251,247,240,0.16);
+    border-radius:16px;
+    padding:18px 20px;
+    display:flex; justify-content:space-between; align-items:center;
+    margin-top:8px;
+  }
+  .result-box .rlabel{ font-size:12.5px; color:rgba(251,247,240,0.65); }
+  .result-box .rvalue{ font-family:'Noto Sans Thai', sans-serif; font-size:30px; color:var(--sage); }
+
+  /* MARQUEE */
+  .marquee-wrap{
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    padding:20px 0; overflow:hidden; background:#F5F0E6;
+  }
+  .marquee{
+    display:flex; gap:60px; white-space:nowrap;
+    animation:scroll 26s linear infinite;
+    font-size:14px; letter-spacing:0.08em; color:#8a8a83; font-weight:500;
+  }
+  @keyframes scroll{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+
+  /* SECTION GENERAL */
+  section{ padding:100px 0; }
+  .section-head{ max-width:640px; margin-bottom:56px; }
+  .section-head h2{ font-size:clamp(30px,3.6vw,42px); color:var(--forest); line-height:1.25; }
+  .section-head p{ color:#5c5c57; margin-top:14px; font-size:16.5px; }
+
+  /* FEATURES */
+  .feat-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:2px;
+    background:var(--line); border:1px solid var(--line); border-radius:22px; overflow:hidden;
+  }
+  .feat-card{
+    background:var(--ivory); padding:40px 32px; min-height:220px;
+    display:flex; flex-direction:column; justify-content:space-between;
+    transition:background .25s ease;
+  }
+  .feat-card:hover{ background:#F0E9DE; }
+  .feat-card .icon{
+    width:52px; height:52px; border-radius:14px; background:var(--forest);
+    display:flex; align-items:center; justify-content:center; margin-bottom:24px;
+  }
+  .feat-card .icon svg{ width:24px; height:24px; }
+  .feat-card h4{ font-family:'Noto Sans Thai', sans-serif; font-size:19px; font-weight:600; margin-bottom:10px; color:var(--forest);}
+  .feat-card p{ font-size:14.5px; color:#68685f; }
+
+  /* PROCESS - editorial timeline */
+  .process{ background:var(--forest); color:var(--ivory); }
+  .process .section-head h2{ color:var(--ivory); }
+  .process .section-head p{ color:rgba(251,247,240,0.68); }
+  .timeline{ display:flex; flex-direction:column; }
+  .tl-item{
+    display:grid; grid-template-columns:70px 1fr; gap:28px;
+    padding:32px 0; border-top:1px solid rgba(251,247,240,0.16);
+  }
+  .tl-item:last-child{ border-bottom:1px solid rgba(251,247,240,0.16); }
+  .tl-num{ font-family:'Noto Sans Thai', sans-serif; font-size:34px; color:var(--sage); font-weight:300; }
+  .tl-content h4{ font-family:'Noto Sans Thai', sans-serif; font-size:21px; font-weight:500; margin-bottom:8px; }
+  .tl-content p{ font-size:14.5px; color:rgba(251,247,240,0.66); max-width:520px; }
+
+  /* STORIES */
+  .story-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+  .story-card{
+    background:#F5F0E6; border-radius:20px; overflow:hidden;
+    border:1px solid var(--line);
+  }
+  .story-photo{
+    height:180px; background:linear-gradient(135deg, var(--sage), var(--forest));
+    display:flex; align-items:center; justify-content:center;
+    color:var(--ivory); font-family:'Noto Sans Thai', sans-serif; font-size:15px;
+  }
+  .story-body{ padding:22px 20px; }
+  .story-body .name{ font-family:'Noto Sans Thai', sans-serif; font-size:18px; color:var(--forest); font-weight:500;}
+  .story-body .loss{ font-size:14px; color:var(--plum); font-weight:600; margin:4px 0 8px;}
+  .story-body .note{ font-size:13px; color:#77776f; }
+
+  /* TESTIMONIALS */
+  .quote-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+  .quote-card{
+    background:var(--ivory); border:1px solid var(--line); border-radius:20px; padding:30px;
+  }
+  .quote-card .stars{ color:var(--plum); font-size:15px; margin-bottom:14px; letter-spacing:2px;}
+  .quote-card p{ font-size:14.5px; color:#4a4a46; margin-bottom:18px; }
+  .quote-card .who{ font-size:13px; font-weight:600; color:var(--forest); }
+
+  /* FAQ */
+  .faq-list{ max-width:800px; }
+  .faq-item{ border-bottom:1px solid var(--line); }
+  .faq-q{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:24px 4px; cursor:pointer; font-weight:500; font-size:16.5px; color:var(--forest);
+  }
+  .faq-q .plus{
+    font-size:20px; color:var(--plum); transition:transform .3s ease; flex-shrink:0; margin-inline-start:20px;
+  }
+  .faq-item.open .plus{ transform:rotate(45deg); }
+  .faq-a{
+    max-height:0; overflow:hidden; transition:max-height .35s ease;
+    font-size:14.5px; color:#5c5c57; padding:0 4px;
+  }
+  .faq-item.open .faq-a{ max-height:300px; padding-bottom:22px; }
+
+  /* CTA BAND */
+  .cta-band{
+    background:var(--plum); color:var(--ivory); border-radius:32px;
+    padding:64px 56px; text-align:center; position:relative; overflow:hidden;
+  }
+  .cta-band h2{ font-size:clamp(28px,3.4vw,38px); margin-bottom:16px; }
+  .cta-band p{ color:rgba(251,247,240,0.8); margin-bottom:30px; max-width:480px; margin-inline:auto; }
+  .cta-band .btn-primary{ background:var(--ivory); color:var(--plum-deep); }
+  .cta-band .btn-primary:hover{ box-shadow:0 10px 26px rgba(0,0,0,0.25); }
+
+  /* FOOTER */
+  footer{ background:var(--forest); color:rgba(251,247,240,0.7); padding:70px 0 30px; margin-top:0;}
+  .foot-grid{ display:grid; grid-template-columns:1.4fr repeat(3,1fr); gap:40px; margin-bottom:50px;}
+  .foot-logo{ font-family:'Noto Sans Thai', sans-serif; font-size:24px; color:var(--ivory); margin-bottom:14px;}
+  .foot-grid h5{ color:var(--ivory); font-size:14px; margin-bottom:16px; font-weight:600; }
+  .foot-grid ul{ list-style:none; }
+  .foot-grid li{ margin-bottom:10px; font-size:14px; }
+  .foot-grid a:hover{ color:var(--sage); }
+  .foot-bottom{
+    border-top:1px solid rgba(251,247,240,0.15); padding-top:26px;
+    display:flex; justify-content:space-between; font-size:12.5px; flex-wrap:wrap; gap:10px;
+  }
+
+  /* FLOW DIAGRAM */
+  .flow-bar{
+    display:flex; border-radius:14px; overflow:hidden; margin-bottom:44px;
+    box-shadow:0 8px 24px rgba(43,36,31,0.1);
+  }
+  .flow-bar .stage{
+    padding:16px 14px; color:#fff; font-weight:700; font-size:13px;
+    letter-spacing:0.06em; text-transform:uppercase; text-align:center;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+  }
+  .flow-bar .stage span{ font-size:11px; display:block; font-weight:500; letter-spacing:0.02em; text-transform:none; margin-top:3px; opacity:0.85; }
+  .flow-bar .s1{ background:var(--forest); flex:1.3; }
+  .flow-bar .s2{ background:var(--plum-deep); flex:0.8; }
+  .flow-bar .s3{ background:var(--plum); flex:1.6; }
+  .flow-bar .s4{ background:var(--brand-accent, #9C7A63); flex:0.9; }
+  .flow-bar .s5{ background:#4A3B31; flex:1.1; }
+
+  .flow-body{
+    display:grid; grid-template-columns:280px 100px 1fr; gap:0; align-items:center;
+    background:#F0E9DE; border-radius:24px; padding:36px 30px; border:1px solid var(--line);
+  }
+  .flow-promo{
+    background:var(--ivory); border-radius:18px; padding:22px; border:1px solid var(--line);
+  }
+  .flow-promo .flow-logo{ display:flex; align-items:center; gap:8px; margin-bottom:14px; }
+  .flow-promo .flow-logo span{ font-weight:700; font-size:13px; letter-spacing:0.04em; color:var(--forest); }
+  .flow-promo h5{ font-size:15px; color:var(--forest); font-weight:600; margin-bottom:12px; line-height:1.4; }
+  .flow-promo ul{ list-style:none; margin-bottom:16px; }
+  .flow-promo li{ font-size:12.5px; color:#5c5c57; margin-bottom:7px; display:flex; gap:6px; }
+  .flow-promo li::before{ content:"✓"; color:var(--plum); font-weight:700; }
+  .flow-promo .price{ font-size:12px; color:#8a8a83; margin-bottom:10px; }
+  .flow-promo .price b{ color:var(--forest); font-size:18px; }
+  .flow-promo .btn{ width:100%; justify-content:center; padding:11px; font-size:13px; }
+
+  .flow-connect{ display:flex; flex-direction:column; align-items:center; gap:10px; }
+  .line-btn{
+    width:64px; height:64px; border-radius:50%; background:#06C755;
+    display:flex; align-items:center; justify-content:center;
+    color:#fff; font-weight:800; font-size:13px; letter-spacing:0.02em;
+    box-shadow:0 8px 18px rgba(6,199,85,0.35);
+  }
+  .flow-connect .caption{ font-size:11.5px; color:#7a7a72; text-align:center; }
+
+  .flow-track{ position:relative; padding:34px 20px 0; }
+  .flow-arrow-bg{
+    position:absolute; left:0; right:6%; top:38px; height:44px;
+    background:linear-gradient(90deg, var(--sage), var(--plum));
+    clip-path:polygon(0% 25%, 90% 25%, 90% 5%, 100% 50%, 90% 95%, 90% 75%, 0% 75%);
+    opacity:0.55;
+  }
+  .flow-stops{ position:relative; display:flex; justify-content:space-between; gap:20px; }
+  .flow-stop{ text-align:center; max-width:220px; }
+  .flow-stop .icon{
+    width:52px; height:52px; border-radius:50%; background:var(--forest);
+    display:flex; align-items:center; justify-content:center; margin:0 auto 14px;
+    box-shadow:0 6px 16px rgba(43,36,31,0.25);
+  }
+  .flow-stop .icon svg{ width:24px; height:24px; }
+  .flow-stop p{ font-size:13px; color:#4a4a46; line-height:1.5; }
+  .flow-stop p b{ display:block; color:var(--forest); font-size:13.5px; margin-bottom:2px; }
+
+  @media(max-width:920px){
+    .flow-bar{ flex-wrap:wrap; }
+    .flow-bar .stage{ flex:1 1 33%; }
+    .flow-body{ grid-template-columns:1fr; gap:24px; }
+    .flow-connect{ flex-direction:row; justify-content:center; }
+    .flow-track{ padding-top:20px; }
+    .flow-arrow-bg{ display:none; }
+    .flow-stops{ flex-direction:column; gap:28px; }
+    .flow-stop{ max-width:none; }
+  }
+
+
+  /* LOGIN MODAL */
+  .modal-overlay{
+    position:fixed; inset:0; background:rgba(43,36,31,0.55);
+    display:flex; align-items:center; justify-content:center;
+    z-index:200; opacity:0; visibility:hidden;
+    transition:opacity .3s ease, visibility .3s ease;
+    padding:20px;
+  }
+  .modal-overlay.open{ opacity:1; visibility:visible; }
+  #doctorProfileModal, #infoModal, #quizModal{ z-index:220; }
+  .modal-card{
+    background:var(--ivory); border-radius:24px; padding:40px 36px;
+    width:100%; max-width:400px; position:relative;
+    box-shadow:0 30px 70px -20px rgba(43,36,31,0.5);
+    transform:translateY(18px) scale(0.97); transition:transform .3s ease;
+    max-height:90vh; overflow-y:auto;
+  }
+  .modal-overlay.open .modal-card{ transform:translateY(0) scale(1); }
+  .modal-close{
+    position:absolute; top:18px; right:18px; width:32px; height:32px;
+    border-radius:50%; border:none; background:transparent; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; color:var(--forest);
+    font-size:18px; transition:background .2s ease;
+  }
+  .modal-close:hover{ background:rgba(107,86,71,0.1); }
+  .modal-logo{ display:flex; align-items:center; gap:8px; margin-bottom:22px; }
+  .modal-logo span{ font-weight:700; font-size:14px; letter-spacing:0.04em; color:var(--forest); }
+  .modal-card h3{ font-size:22px; color:var(--forest); margin-bottom:6px; }
+  .modal-card .sub{ font-size:13.5px; color:#7a7a72; margin-bottom:26px; }
+  .field{ margin-bottom:16px; }
+  .field label{ display:block; font-size:12.5px; font-weight:600; color:var(--forest); margin-bottom:7px; }
+  .field input{
+    width:100%; padding:13px 14px; border-radius:12px; border:1.5px solid var(--line);
+    background:#fff; font-size:14.5px; font-family:'Noto Sans Thai', sans-serif; color:var(--charcoal);
+    transition:border-color .2s ease;
+  }
+  .field input:focus{ outline:none; border-color:var(--plum); }
+  .field-row{ display:flex; justify-content:flex-end; margin-bottom:20px; margin-top:-8px; }
+  .field-row a{ font-size:12.5px; color:var(--plum); font-weight:600; }
+  .modal-card .btn-primary{ width:100%; justify-content:center; padding:14px; }
+  .modal-divider{ display:flex; align-items:center; gap:12px; margin:22px 0; color:#a8a8a0; font-size:12px; }
+  .modal-divider::before, .modal-divider::after{ content:""; flex:1; height:1px; background:var(--line); }
+  .modal-line{
+    width:100%; padding:13px; border-radius:12px; border:none; background:#06C755;
+    color:#fff; font-weight:700; font-size:14px; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    transition:transform .2s ease;
+  }
+  .modal-line:hover{ transform:translateY(-1px); }
+  .modal-footer-text{ text-align:center; font-size:13px; color:#7a7a72; margin-top:22px; }
+  .modal-footer-text a{ color:var(--plum); font-weight:600; }
+  .modal-notice{
+    background:#F0E9DE; border-radius:12px; padding:12px 14px; font-size:12.5px;
+    color:#7a6a5c; margin-top:18px; display:none; text-align:center;
+  }
+  .modal-notice.show{ display:block; }
+
+  /* DASHBOARD */
+  #dashboardView{ display:none; min-height:100vh; background:var(--ivory); }
+  .dash-header{
+    background:var(--forest); padding:20px 0;
+  }
+  .dash-header .wrap{ display:flex; justify-content:space-between; align-items:center; }
+  .dash-header .logo-text{ color:var(--ivory); }
+  .dash-header .logo-text small{ color:var(--sage); }
+  .dash-logout{
+    background:transparent; border:1.5px solid rgba(251,247,240,0.4); color:var(--ivory);
+    padding:9px 18px; border-radius:999px; font-size:13.5px; font-weight:600; cursor:pointer;
+    transition:background .2s ease;
+  }
+  .dash-logout:hover{ background:rgba(251,247,240,0.12); }
+
+  .dash-hero{ padding-top:44px; padding-bottom:8px; }
+  .dash-hero .eyebrow{ margin-bottom:8px; }
+  .dash-hero h2{ font-size:28px; color:var(--forest); margin-bottom:6px; }
+  .dash-hero p{ color:#6b6b64; font-size:14.5px; }
+
+  .dash-grid{
+    display:grid; grid-template-columns:1.3fr 1fr; gap:22px; padding-top:32px; padding-bottom:90px;
+  }
+  .dash-card{
+    background:#fff; border:1px solid var(--line); border-radius:20px; padding:26px;
+  }
+  .dash-card h4{ font-size:16px; color:var(--forest); margin-bottom:16px; font-weight:600; }
+  .dash-plan{
+    display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;
+    background:#EAF2FE; border-radius:14px; padding:18px 20px; margin-bottom:14px;
+  }
+  .dash-plan .name{ font-weight:600; color:var(--forest); font-size:14.5px; margin-bottom:3px; }
+  .dash-plan .meta{ font-size:12.5px; color:#8a8a83; }
+  .dash-plan .status{
+    background:var(--sage); color:#1E3A8A; font-size:11.5px; font-weight:700;
+    padding:5px 12px; border-radius:999px; white-space:nowrap; flex-shrink:0;
+  }
+  .dash-row{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:13px 0; border-bottom:1px solid var(--line); font-size:13.5px;
+  }
+  .dash-row:last-child{ border-bottom:none; }
+  .dash-row .l{ color:#6b6b64; }
+  .dash-row .r{ color:var(--forest); font-weight:600; }
+  .dash-empty{ text-align:center; padding:26px 10px; color:#9a9a92; font-size:13.5px; }
+  .dash-empty .icn{ margin-bottom:10px; display:flex; justify-content:center; color:#c3c3ba; }
+  .dash-cta-card{
+    background:var(--plum); color:#fff; border-radius:20px; padding:26px;
+    display:flex; flex-direction:column; gap:12px;
+  }
+  .dash-cta-card h4{ color:#fff; }
+  .dash-cta-card p{ font-size:13px; color:rgba(255,255,255,0.8); }
+  .dash-cta-card .btn{ background:#fff; color:var(--plum-deep); align-self:flex-start; padding:11px 22px; font-size:13.5px; }
+
+  /* BOOKING MODAL */
+  .booking-card{ max-width:460px; }
+  .step-indicator{ display:flex; align-items:center; gap:6px; margin-bottom:22px; }
+  .step-dot{
+    width:26px; height:26px; border-radius:50%; background:var(--line);
+    color:#9a9a92; font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center;
+    transition:background .25s ease, color .25s ease;
+  }
+  .step-dot.active{ background:var(--forest); color:#fff; }
+  .step-dot.done{ background:var(--sage); color:#3d3226; }
+  .step-line{ flex:1; height:2px; background:var(--line); }
+
+  .booking-step{ display:none; }
+  .booking-step.active{ display:block; }
+
+  .doc-card{
+    border:1.5px solid var(--line); border-radius:18px; padding:18px; margin-bottom:14px;
+    cursor:pointer; transition:border-color .2s ease, background .2s ease, box-shadow .2s ease;
+  }
+  .doc-card:hover{ background:#EAF2FE; }
+  .doc-card.selected{ border-color:var(--forest); background:#EAF2FE; box-shadow:0 4px 16px rgba(29,78,216,0.12); }
+
+  .doc-top{ display:flex; align-items:flex-start; gap:12px; margin-bottom:10px; }
+  .doc-avatar{
+    width:52px; height:52px; border-radius:50%; background:var(--sage); flex-shrink:0;
+    display:flex; align-items:center; justify-content:center; font-weight:700; color:#3d3226; font-size:16px;
+    border:2px solid #fff; box-shadow:0 0 0 1.5px var(--line);
+  }
+  .doc-name-wrap{ flex:1; min-width:0; }
+  .doc-name{ font-weight:700; font-size:15px; color:var(--forest); line-height:1.3; }
+  .doc-spec{ font-size:12.5px; color:#8a8a83; margin-top:1px; }
+  .doc-status{ display:flex; align-items:center; gap:5px; font-size:11.5px; font-weight:600; margin-top:5px; }
+  .doc-status .dot{ width:7px; height:7px; border-radius:50%; flex-shrink:0; }
+  .doc-status.now .dot{ background:#2FA84F; }
+  .doc-status.now{ color:#2FA84F; }
+  .doc-status.book .dot{ background:var(--plum); }
+  .doc-status.book{ color:var(--plum); }
+  .doc-heart{ font-size:17px; color:#d99; flex-shrink:0; cursor:pointer; transition:transform .15s ease; }
+  .doc-heart:hover{ transform:scale(1.15); }
+  .doc-heart.liked{ color:#E0455A; }
+
+  .doc-rating{ display:flex; align-items:center; gap:6px; font-size:12px; color:#6b6b64; margin-bottom:10px; }
+  .doc-rating .star{ color:#E8A93B; }
+  .doc-rating .link{ color:var(--plum); font-weight:600; cursor:pointer; }
+
+  .doc-promo{ display:flex; align-items:center; gap:6px; font-size:11.5px; font-weight:600; color:var(--forest); background:#E8F0FE; border-radius:8px; padding:7px 10px; margin-bottom:6px; }
+  .doc-promo .tag{ font-size:12px; }
+  .doc-promo .code{ margin-inline-start:auto; color:var(--plum-deep); }
+
+  .doc-badges{ display:flex; align-items:center; gap:6px; margin-top:12px; }
+  .doc-badge-icon{
+    width:26px; height:26px; border-radius:50%; background:#EAF2FE; border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center; font-size:12px; flex-shrink:0;
+  }
+  .doc-badge-more{ font-size:11.5px; color:#9a9a92; margin-inline-end:auto; }
+  .doc-price{ font-size:19px; font-weight:700; color:var(--forest); text-align:end; }
+  .doc-price small{ font-size:11px; font-weight:500; color:#8a8a83; }
+
+  .doc-cta{
+    width:100%; margin-top:12px; padding:12px; border-radius:12px; border:none;
+    font-size:13.5px; font-weight:700; color:#fff; cursor:pointer; display:flex; align-items:center;
+    justify-content:center; gap:8px; transition:transform .15s ease;
+  }
+  .doc-cta:active{ transform:scale(0.98); }
+  .doc-cta.cta-book{ background:var(--forest); }
+  .doc-cta.cta-now{ background:#06C755; }
+
+  .date-scroller{ display:flex; gap:8px; overflow-x:auto; padding-bottom:6px; margin-bottom:18px; }
+  .date-pill{
+    flex-shrink:0; padding:10px 14px; border-radius:12px; border:1.5px solid var(--line);
+    text-align:center; cursor:pointer; font-size:12.5px; min-width:56px; transition:all .2s ease;
+  }
+  .date-pill .d{ font-weight:700; font-size:15px; color:var(--forest); }
+  .date-pill.selected{ background:var(--forest); border-color:var(--forest); }
+  .date-pill.selected, .date-pill.selected .d{ color:#fff; }
+  .slot-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  .slot-btn{
+    padding:11px 6px; border-radius:10px; border:1.5px solid var(--line); background:#fff;
+    font-size:13px; cursor:pointer; text-align:center; transition:all .2s ease;
+  }
+  .slot-btn.selected{ background:var(--forest); border-color:var(--forest); color:#fff; }
+
+  .pay-box{ background:#EAF2FE; border-radius:14px; padding:18px 20px; margin-bottom:18px; }
+  .pay-box .row{ display:flex; justify-content:space-between; font-size:13.5px; padding:6px 0; }
+  .pay-box .row .l{ color:#7a7a72; }
+  .pay-box .row .r{ font-weight:600; color:var(--forest); }
+  .pay-box .amount{ font-size:24px; color:var(--plum); font-weight:700; text-align:center; margin:10px 0; }
+  .upload-box{
+    border:1.5px dashed var(--line); border-radius:14px; padding:20px; text-align:center;
+    cursor:pointer; font-size:13px; color:#8a8a83; position:relative;
+  }
+  .upload-box.has-file{ border-style:solid; border-color:var(--sage); }
+  .upload-box img{ max-height:120px; border-radius:8px; margin-bottom:8px; }
+  .upload-box input{ position:absolute; inset:0; opacity:0; cursor:pointer; }
+
+  .confirm-summary{ background:#EAF2FE; border-radius:14px; padding:20px; margin-bottom:18px; }
+  .confirm-summary .row{ display:flex; justify-content:space-between; font-size:13.5px; padding:6px 0; }
+  .confirm-summary .row .l{ color:#7a7a72; }
+  .confirm-summary .row .r{ font-weight:600; color:var(--forest); }
+  .booking-nav{ display:flex; gap:10px; margin-top:22px; }
+  .booking-nav .btn{ flex:1; justify-content:center; }
+  .success-icon{ width:56px; height:56px; border-radius:50%; background:var(--sage); display:flex; align-items:center; justify-content:center; font-size:26px; margin:0 auto 16px; }
+
+  /* APPOINTMENTS */
+  .appt-item{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    padding:14px 0; border-bottom:1px solid var(--line);
+  }
+  .appt-item:last-child{ border-bottom:none; }
+  .appt-info .doc{ font-size:13.5px; font-weight:600; color:var(--forest); }
+  .appt-info .dt{ font-size:12.5px; color:#8a8a83; margin-top:2px; }
+  .appt-right{ display:flex; align-items:center; gap:10px; flex-shrink:0; }
+  .appt-status{
+    font-size:11px; font-weight:700; padding:5px 11px; border-radius:999px; white-space:nowrap;
+  }
+  .appt-status.upcoming{ background:#F0E9DE; color:var(--plum-deep); }
+  .appt-status.done{ background:var(--sage); color:#3d3226; }
+  .appt-status.cancelled{ background:#eee; color:#a0a0a0; }
+  .appt-status.pending_payment{ background:#FBEEDB; color:#9a6a2f; }
+  #dashboardView .appt-status.upcoming{ background:#EAF2FE; }
+  #dashboardView .appt-status.done{ color:#1E3A8A; }
+  .appt-cancel{
+    background:transparent; border:1.5px solid var(--line); color:#9a5a4a;
+    padding:6px 12px; border-radius:999px; font-size:11.5px; font-weight:600; cursor:pointer;
+    transition:background .2s ease;
+  }
+  .appt-cancel:hover{ background:#fbeae6; border-color:#e0b3a8; }
+  .appt-empty{ text-align:center; color:#9a9a92; font-size:13px; padding:14px 0; }
+
+  /* STAFF / ADMIN */
+  .staff-link{
+    display:inline-flex; align-items:center; gap:6px; padding:8px 16px; border-radius:999px;
+    border:1px solid rgba(251,247,240,0.25); color:rgba(251,247,240,0.75);
+    font-size:12.5px; font-weight:600; transition:all .2s ease; background:transparent; cursor:pointer;
+  }
+  .staff-link:hover{ background:rgba(251,247,240,0.1); color:#fff; }
+
+  #adminView{ display:none; min-height:100vh; background:var(--ivory); }
+  .admin-header{ background:#3A2E24; padding:20px 0; }
+  .admin-header .wrap{ display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; }
+  .admin-header-actions{ display:flex; gap:10px; }
+  .admin-header-actions .btn{ padding:9px 16px; font-size:13px; }
+
+  .admin-stats{ display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin:34px 0 26px; }
+  .stat-card{ background:#fff; border:1px solid var(--line); border-radius:16px; padding:20px; }
+  .stat-card .num{ font-size:26px; color:var(--forest); font-weight:700; }
+  .stat-card .lbl{ font-size:12.5px; color:#8a8a83; margin-top:4px; }
+
+  .admin-tabs{ display:flex; gap:8px; margin-bottom:18px; flex-wrap:wrap; }
+  .admin-tab{
+    padding:8px 16px; border-radius:999px; border:1.5px solid var(--line); font-size:13px;
+    cursor:pointer; background:#fff; color:#6b6b64; font-weight:600; transition:all .2s ease;
+    white-space:nowrap;
+  }
+  .admin-tab.active{ background:var(--forest); color:#fff; border-color:var(--forest); }
+
+  .admin-card-row{
+    display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px;
+    padding:16px 18px; border:1px solid var(--line); border-radius:14px; margin-bottom:12px; background:#fff;
+  }
+  .admin-info{ display:flex; align-items:center; gap:12px; min-width:180px; }
+  .admin-avatar{
+    width:38px; height:38px; border-radius:50%; background:var(--sage); flex-shrink:0;
+    display:flex; align-items:center; justify-content:center; font-size:12.5px; font-weight:700; color:#3d3226;
+  }
+  .admin-info .pname{ font-weight:700; color:var(--forest); font-size:14px; }
+  .admin-info .meta{ font-size:12px; color:#8a8a83; margin-top:2px; }
+  .admin-slip-thumb{ width:42px; height:42px; border-radius:8px; object-fit:cover; border:1px solid var(--line); cursor:pointer; flex-shrink:0; }
+  .admin-slip-none{ font-size:11.5px; color:#b0b0a8; flex-shrink:0; }
+  .admin-actions{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .admin-btn{
+    padding:8px 14px; border-radius:999px; font-size:12px; font-weight:700; cursor:pointer;
+    border:1.5px solid var(--line); background:#fff; color:#6b6b64; transition:all .2s ease;
+  }
+  .admin-btn.approve{ background:var(--forest); color:#fff; border-color:var(--forest); }
+  .admin-btn.reject{ color:#9a5a4a; border-color:#e0b3a8; }
+  .admin-btn.done{ background:var(--sage); color:#3d3226; border-color:var(--sage); }
+  .admin-empty{ text-align:center; color:#9a9a92; font-size:13.5px; padding:40px 10px; }
+  .slip-preview-overlay{
+    position:fixed; inset:0; z-index:250; background:rgba(0,0,0,0.75); display:flex;
+    align-items:center; justify-content:center; opacity:0; visibility:hidden; transition:opacity .25s ease, visibility .25s ease; padding:20px;
+  }
+  .slip-preview-overlay.open{ opacity:1; visibility:visible; }
+  .slip-preview-overlay img{ max-width:90vw; max-height:85vh; border-radius:10px; }
+  .slip-preview-close{
+    position:absolute; top:22px; right:22px; width:38px; height:38px; border-radius:50%;
+    background:rgba(255,255,255,0.15); border:none; color:#fff; font-size:18px; cursor:pointer;
+  }
+
+  /* DOCTOR SETTINGS (ADMIN) */
+  .admin-section-tabs{ display:flex; gap:10px; margin:34px 0 24px; flex-wrap:wrap; }
+  .doc-setting-row{ border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin-bottom:12px; background:#fff; }
+  .doc-setting-top{ display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+  .doc-setting-info{ display:flex; align-items:center; gap:12px; }
+  .doc-setting-avatar{ width:40px; height:40px; border-radius:50%; background:var(--sage); flex-shrink:0; display:flex; align-items:center; justify-content:center; font-weight:700; color:#3d3226; font-size:13px; }
+  .doc-setting-name{ font-weight:700; color:var(--forest); font-size:14.5px; }
+  .doc-setting-meta{ font-size:12px; color:#8a8a83; margin-top:2px; }
+  .doc-setting-actions{ display:flex; gap:8px; }
+  .doc-edit-form{ display:none; margin-top:16px; padding-top:16px; border-top:1px solid var(--line); }
+  .doc-edit-form.open{ display:block; }
+  .doc-edit-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:4px; }
+  .doc-edit-grid .field{ margin-bottom:0; }
+  .doc-edit-grid .field.full{ grid-column:1 / -1; }
+  .field select{
+    width:100%; padding:13px 14px; border-radius:12px; border:1.5px solid var(--line);
+    background:#fff; font-size:14.5px; font-family:'Noto Sans Thai', sans-serif; color:var(--charcoal);
+  }
+  #addDoctorBtn{ width:100%; justify-content:center; margin-top:6px; }
+
+  /* DELIVERY TRACKING */
+  .delivery-card{ border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin-bottom:12px; background:#fff; }
+  .delivery-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:16px; }
+  .delivery-info .items{ font-weight:700; color:var(--forest); font-size:14px; }
+  .delivery-info .meta{ font-size:12px; color:#8a8a83; margin-top:3px; line-height:1.6; }
+  .delivery-status-badge{ font-size:11px; font-weight:700; padding:5px 11px; border-radius:999px; background:#EAF2FE; color:var(--plum-deep); white-space:nowrap; flex-shrink:0; }
+  .delivery-status-badge.delivered{ background:var(--sage); color:#1E3A8A; }
+
+  .stepper{ display:flex; align-items:center; }
+  .step-node{ width:22px; height:22px; border-radius:50%; background:var(--line); display:flex; align-items:center; justify-content:center; font-size:10px; color:#9a9a92; flex-shrink:0; font-weight:700; }
+  .step-node.filled{ background:var(--forest); color:#fff; }
+  .step-connector{ flex:1; height:2px; background:var(--line); }
+  .step-connector.filled{ background:var(--forest); }
+  .step-labels{ display:flex; margin-top:7px; font-size:9.5px; color:#9a9a92; }
+  .step-labels span{ flex:1; text-align:center; }
+  .step-labels span:first-child{ text-align:left; }
+  .step-labels span:last-child{ text-align:right; }
+  .step-labels span.filled{ color:var(--forest); font-weight:600; }
+
+  .delivery-admin-row{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; padding:16px 18px; border:1px solid var(--line); border-radius:14px; margin-bottom:12px; background:#fff; }
+  .delivery-admin-info{ display:flex; flex-direction:column; gap:2px; min-width:170px; }
+  .delivery-admin-info .pname{ font-weight:700; color:var(--forest); font-size:14px; }
+  .delivery-admin-info .meta{ font-size:12px; color:#8a8a83; }
+  .delivery-admin-actions{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .delivery-track-inputs{ display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+  .delivery-track-inputs input{ padding:7px 9px; border-radius:8px; border:1px solid var(--line); font-size:11.5px; width:120px; font-family:'Noto Sans Thai', sans-serif; }
+
+  /* CHAT */
+  .chat-card{ max-width:420px; padding:0; overflow:hidden; display:flex; flex-direction:column; height:min(600px, 80vh); }
+  .chat-header{ background:var(--forest); padding:20px 22px; display:flex; align-items:center; gap:12px; flex-shrink:0; }
+  .chat-header .doctor-avatar{ width:40px; height:40px; border-radius:50%; background:var(--sage); display:flex; align-items:center; justify-content:center; font-weight:700; color:#3d3226; font-size:13px; flex-shrink:0; }
+  .chat-header .who .name{ color:#fff; font-weight:700; font-size:14.5px; }
+  .chat-header .who .status{ color:var(--sage); font-size:11.5px; display:flex; align-items:center; gap:5px; margin-top:2px; }
+  .chat-header .who .status .dot{ width:6px; height:6px; border-radius:50%; background:#3CD46B; }
+  .chat-header .chat-close{ margin-inline-start:auto; background:transparent; border:none; color:#fff; font-size:18px; cursor:pointer; opacity:.8; }
+  .chat-body{ flex:1; overflow-y:auto; padding:20px; background:#EFF5FE; display:flex; flex-direction:column; gap:10px; }
+  .chat-msg{ max-width:78%; padding:10px 14px; border-radius:16px; font-size:13.5px; line-height:1.5; }
+  .chat-msg.in{ align-self:flex-start; background:#fff; border:1px solid var(--line); border-bottom-left-radius:4px; color:var(--charcoal); }
+  .chat-msg.out{ align-self:flex-end; background:var(--forest); color:#fff; border-bottom-right-radius:4px; }
+  .chat-time{ font-size:10px; color:#a8a89f; margin-top:3px; }
+  .chat-msg.out + .chat-time{ align-self:flex-end; }
+  .chat-input-bar{ display:flex; gap:10px; padding:14px 16px; border-top:1px solid var(--line); background:#fff; flex-shrink:0; }
+  .chat-input-bar input{ flex:1; border:1.5px solid var(--line); border-radius:999px; padding:11px 16px; font-size:13.5px; font-family:'Noto Sans Thai', sans-serif; }
+  .chat-input-bar input:focus{ outline:none; border-color:var(--plum); }
+  .chat-send{ width:42px; height:42px; border-radius:50%; background:var(--forest); border:none; color:#fff; font-size:16px; cursor:pointer; flex-shrink:0; display:flex; align-items:center; justify-content:center; }
+
+  /* QUIZ */
+  .quiz-options{ display:flex; flex-direction:column; gap:10px; margin-top:8px; }
+  .quiz-opt{
+    text-align:left; padding:14px 16px; border-radius:12px; border:1.5px solid var(--line);
+    background:#fff; font-family:'Noto Sans Thai', sans-serif; font-size:14px; color:var(--charcoal);
+    cursor:pointer; transition:all .2s ease;
+  }
+  .quiz-opt:hover{ background:#EAF2FE; }
+  .quiz-opt.selected{ border-color:var(--forest); background:#EAF2FE; color:var(--forest); font-weight:600; }
+
+  /* PATIENT APP — modern white web-app style, scoped to #dashboardView only */
+  #dashboardView{ background:#F4F8FE; }
+  #dashboardView .wrap{ max-width:520px; }
+
+  .app-topbar{
+    position:sticky; top:0; z-index:40; background:rgba(255,255,255,0.92);
+    backdrop-filter:blur(10px); border-bottom:1px solid rgba(43,36,31,0.07);
+  }
+  .app-topbar-row{ display:flex; align-items:center; justify-content:space-between; padding:14px 0; }
+  .app-brand-mark{ display:flex; align-items:center; gap:8px; }
+  .app-brand-mark span{ font-weight:700; font-size:14px; color:var(--forest); letter-spacing:0.03em; }
+  .app-topbar-actions{ display:flex; align-items:center; gap:10px; }
+  .app-avatar{
+    width:36px; height:36px; border-radius:50%; flex-shrink:0;
+    background:linear-gradient(135deg, var(--sage), var(--forest));
+    display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-size:13px;
+  }
+  .app-icon-btn{
+    width:36px; height:36px; border-radius:50%; border:1px solid rgba(43,36,31,0.1); background:#fff;
+    display:flex; align-items:center; justify-content:center; cursor:pointer; color:var(--forest);
+    transition:background .2s ease;
+  }
+  .app-icon-btn:hover{ background:#EAF2FE; }
+  .app-icon-btn svg{ width:16px; height:16px; }
+
+  .app-greeting{ padding:22px 0 4px; }
+  .app-greeting h2{ font-size:23px; color:var(--forest); margin-bottom:4px; }
+  .app-greeting p{ color:#8a8a83; font-size:13.5px; }
+
+  .hero-illus-card{
+    background:linear-gradient(160deg, #EAF2FE 0%, #F7FAFF 100%);
+    border-radius:26px; padding:14px 20px 22px; margin:14px 0 4px; text-align:center;
+    box-shadow:0 4px 20px rgba(29,78,216,0.06);
+  }
+  .hero-illus-card svg{ width:100%; height:132px; display:block; }
+  .hero-illus-card .hg-tagline{ font-size:15.5px; font-weight:700; color:var(--forest); line-height:1.5; margin-top:2px; }
+
+  .app-quick-actions{ display:flex; gap:12px; padding:22px 0 6px; overflow-x:auto; }
+  .qa-item{
+    flex-shrink:0; display:flex; flex-direction:column; align-items:center; gap:8px;
+    width:78px; background:none; border:none; cursor:pointer; text-decoration:none;
+  }
+  .qa-icon{
+    width:54px; height:54px; border-radius:18px; display:flex; align-items:center; justify-content:center;
+    color:var(--forest); box-shadow:0 2px 8px rgba(43,36,31,0.06); transition:transform .15s ease;
+  }
+  .qa-icon svg{ width:23px; height:23px; }
+  .qa-item:hover .qa-icon{ transform:translateY(-2px); }
+  .qa-icon-1{ background:#DCEAFE; }
+  .qa-icon-2{ background:#D6E4FB; }
+  .qa-icon-3{ background:#E3ECFB; }
+  .qa-label{ font-size:11.5px; color:#5c5c57; font-weight:600; text-align:center; }
+
+  .app-content{ display:flex; flex-direction:column; gap:16px; padding:20px 0 110px; }
+  #dashboardView .dash-card{
+    background:#fff; border:1px solid rgba(43,36,31,0.06); border-radius:20px;
+    box-shadow:0 2px 14px rgba(43,36,31,0.05);
+  }
+
+  .app-bottom-nav{
+    position:fixed; left:0; right:0; bottom:0; z-index:35;
+    background:rgba(255,255,255,0.96); backdrop-filter:blur(10px);
+    border-top:1px solid rgba(43,36,31,0.07);
+    display:flex; justify-content:center; padding:10px 6px calc(10px + env(safe-area-inset-bottom));
+  }
+  .app-bottom-nav-inner{ display:flex; justify-content:space-around; width:100%; max-width:520px; }
+  .bn-item{
+    display:flex; flex-direction:column; align-items:center; gap:3px; background:none; border:none;
+    cursor:pointer; color:#a8a89f; font-size:10.5px; font-weight:600; text-decoration:none; padding:4px 10px;
+  }
+  .bn-icon{ display:flex; }
+  .bn-icon svg{ width:20px; height:20px; }
+  .bn-item.active{ color:var(--forest); }
+
+  /* LOGIN MODAL — playful illustrated style */
+  .login-modal-card{ padding:0 !important; overflow:hidden; }
+  .login-illus{
+    position:relative; height:190px; overflow:hidden;
+    background:linear-gradient(160deg, #9C7A63 0%, #6B5647 100%);
+  }
+  .login-illus svg{ position:absolute; inset:0; width:100%; height:100%; }
+  .login-illus .modal-close{
+    background:rgba(255,255,255,0.22); color:#fff; top:14px; right:14px; backdrop-filter:blur(4px);
+  }
+  .login-illus .modal-close:hover{ background:rgba(255,255,255,0.35); }
+  .login-illus .login-brand{
+    position:absolute; top:16px; left:20px; display:flex; align-items:center; gap:7px;
+    color:#fff; font-weight:700; font-size:13px; letter-spacing:0.03em; z-index:2;
+  }
+  .login-form-wrap{ padding:26px 34px 32px; }
+  .login-form-wrap h3{ font-size:21px; margin-bottom:4px; }
+  .login-form-wrap .sub{ margin-bottom:22px; }
+  .pill-btn{ border-radius:999px !important; }
+  .social-row{ display:flex; gap:10px; margin-top:14px; }
+  .social-circle{
+    width:46px; height:46px; border-radius:50%; border:1.5px solid var(--line); background:#fff;
+    display:flex; align-items:center; justify-content:center; cursor:pointer; flex:1;
+    transition:background .2s ease, transform .15s ease;
+  }
+  .social-circle:hover{ background:#F0E9DE; transform:translateY(-1px); }
+  .social-circle svg{ width:19px; height:19px; }
+
+  /* RESPONSIVE */
+  @media(max-width:920px){
+    .nav-links{ display:none; }
+    .burger{ display:flex; }
+    .hero-grid{ grid-template-columns:1fr; }
+    .feat-grid{ grid-template-columns:repeat(2,1fr); }
+    .story-grid{ grid-template-columns:repeat(2,1fr); }
+    .quote-grid{ grid-template-columns:1fr; }
+    .foot-grid{ grid-template-columns:1fr 1fr; }
+    .cta-band{ padding:50px 26px; }
+    .dash-grid{ grid-template-columns:1fr; }
+    .admin-stats{ grid-template-columns:repeat(2,1fr); }
+  }
+  @media(max-width:560px){
+    section{ padding:70px 0; }
+    .feat-grid{ grid-template-columns:1fr; }
+    .story-grid{ grid-template-columns:1fr; }
+    .foot-grid{ grid-template-columns:1fr; }
+    .nav-cta .btn-ghost{ display:none; }
+    .tl-item{ grid-template-columns:1fr; gap:8px; }
+    .modal-card{ padding:32px 24px; }
+    .slot-grid{ grid-template-columns:repeat(2,1fr); }
+    .admin-stats{ grid-template-columns:1fr 1fr; }
+    .doc-edit-grid{ grid-template-columns:1fr; }
+    .admin-card-row{ flex-direction:column; align-items:flex-start; }
+    .delivery-admin-row{ flex-direction:column; align-items:flex-start; }
+    .admin-actions{ width:100%; }
+  }
+  @media(prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    .marquee{ animation:none; }
+    *{ transition:none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div id="siteView">
+<header>
+  <nav>
+    <a href="#top" class="logo">
+      <svg viewBox="0 0 40 40" fill="none">
+        <path d="M18 8C13.6 8 10 11.6 10 16V32C14.4 32 18 28.4 18 24V8Z" fill="#B79E8E"/>
+        <path d="M21 8C21 8 27 8 27 12.5C27 15.5 24.3 17.5 21 17.5V8Z" fill="#B79E8E"/>
+        <path d="M21 21.5C21 19 23 17 25.5 17C28 17 27 21 27 24C27 27.5 24.3 30 21 30V21.5Z" fill="#B79E8E"/>
+      </svg>
+      <span class="logo-text">THE RITZ<small>CLINIC</small></span>
+    </a>
+    <div class="nav-links">
+      <a href="#program">โปรแกรม</a>
+      <a href="#how">ขั้นตอน</a>
+      <a href="#stories">เรื่องราวสมาชิก</a>
+      <a href="#faq">คำถามที่พบบ่อย</a>
+    </div>
+    <div class="nav-right">
+      <div class="nav-cta">
+        <a href="#" class="btn btn-ghost" id="loginBtn" style="padding:10px 18px; font-size:14px;">เข้าสู่ระบบ</a>
+      </div>
+      <button class="burger" id="burgerBtn" aria-label="เปิดเมนู">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-panel">
+    <div class="mobile-panel-top">
+      <span class="logo-text" style="color:var(--forest);">THE RITZ<small>CLINIC</small></span>
+      <button class="mobile-panel-close" id="mobileClose" aria-label="ปิดเมนู">✕</button>
+    </div>
+    <nav class="mp-links">
+      <a href="#program">โปรแกรม</a>
+      <a href="#how">ขั้นตอน</a>
+      <a href="#stories">เรื่องราวสมาชิก</a>
+      <a href="#faq">คำถามที่พบบ่อย</a>
+    </nav>
+    <div class="mp-ctas">
+      <a href="#" class="btn btn-ghost" id="mobileLoginBtn">เข้าสู่ระบบ</a>
+    </div>
+  </div>
+</div>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">คลินิกลดน้ำหนักออนไลน์ สำหรับผู้หญิง</div>
+        <h1>ลดน้ำหนักครั้งนี้<br>ให้เป็น<em>ครั้งสุดท้าย</em></h1>
+        <p class="lead">ดูแลโดยแพทย์และทีมสหวิชาชีพผ่านระบบเทเลเฮลท์ พร้อมหมอที่พร้อมซัพพอร์ตทุกวัน ออกแบบมาเพื่อผู้หญิงไทยโดยเฉพาะ</p>
+        <div class="hero-ctas">
+          <a href="#quiz" class="btn btn-primary js-open-quiz">ดูโปรแกรมที่เหมาะกับคุณ</a>
+          <a href="#program" class="btn btn-ghost">ดูรายละเอียดโปรแกรม</a>
+        </div>
+        <div class="stat-row">
+          <div class="stat"><div class="num">92%</div><div class="label">สมาชิกในกลุ่มศึกษาน้ำหนักลดลงอย่างมีนัยสำคัญ</div></div>
+          <div class="stat"><div class="num">12%</div><div class="label">น้ำหนักตัวลดลงเฉลี่ยใน 4 เดือน</div></div>
+          <div class="stat"><div class="num">30 วัน</div><div class="label">รับประกันความพึงพอใจ คืนเงินได้</div></div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-card">
+          <span class="tag">คำนวณผลลัพธ์โดยประมาณ</span>
+          <h3>เริ่มต้นจากน้ำหนักของคุณ</h3>
+          <p>ลากแถบเลื่อนเพื่อดูค่าเฉลี่ยของสมาชิกที่มีน้ำหนักเริ่มต้นใกล้เคียงกัน</p>
+          <div class="slider-block">
+            <div class="row"><span>น้ำหนักเริ่มต้น</span><span class="value" id="wVal">80 กก.</span></div>
+            <input type="range" min="50" max="130" value="80" id="wSlider">
+          </div>
+          <div class="result-box">
+            <div>
+              <div class="rlabel">ลดลงโดยประมาณใน 4 เดือน</div>
+              <div class="rvalue" id="lossVal">9.6 กก.</div>
+            </div>
+            <div style="font-size:34px;">✨</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee-wrap">
+    <div class="wrap">
+      <div class="marquee" id="marquee"></div>
+    </div>
+  </div>
+
+  <section id="program">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">สิ่งที่คุณจะได้รับ</div>
+        <h2>บริการหลักที่ดูแลคุณตั้งแต่ต้นจนจบ</h2>
+        <p>ครบทั้งการวินิจฉัยโดยแพทย์ การปรึกษาทางไกล และการจัดส่งยาถึงบ้าน ในที่เดียว</p>
+      </div>
+      <div class="feat-grid">
+        <div class="feat-card">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 3v6a4 4 0 0 0 8 0V3"/>
+              <path d="M10 12v3a5 5 0 0 0 10 0v-2"/>
+              <circle cx="20" cy="10" r="2"/>
+            </svg>
+          </div>
+          <div><h4>แผนการรักษาโดยแพทย์</h4><p>ประเมินและวางแผนการรักษาเฉพาะบุคคลโดยแพทย์ผู้มีใบอนุญาต พร้อมติดตามผลอย่างต่อเนื่อง</p></div>
+        </div>
+        <div class="feat-card">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="5" width="14" height="14" rx="3"/>
+              <path d="M16 10l5-3v10l-5-3"/>
+            </svg>
+          </div>
+          <div><h4>ปรึกษาแพทย์ทางไกล (Telemed)</h4><p>วิดีโอคอลปรึกษาแพทย์ได้ทุกที่ ไม่ต้องเดินทาง นัดหมายง่ายในเวลาที่คุณสะดวก</p></div>
+        </div>
+        <div class="feat-card">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 8l-9-5-9 5 9 5 9-5Z"/>
+              <path d="M3 8v8l9 5 9-5V8"/>
+              <path d="M12 13v8"/>
+            </svg>
+          </div>
+          <div><h4>จัดส่งยาถึงบ้าน</h4><p>จัดส่งยาและเวชภัณฑ์ถึงหน้าบ้านแบบมิดชิด บรรจุภัณฑ์เรียบง่าย ไม่ระบุเนื้อหาด้านนอก</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="flow">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">เส้นทางการดูแลคุณ</div>
+        <h2>จากเริ่มต้นจนถึงติดตามผล ครบในขั้นตอนเดียว</h2>
+        <p>ออกแบบให้ทุกจุดสัมผัสไร้รอยต่อ ตั้งแต่วันแรกที่ทักมา จนถึงวันที่เภสัชกรโทรติดตามผล</p>
+      </div>
+
+      <div class="flow-bar">
+        <div class="stage s1">AWARENESS<span>รับรู้</span></div>
+        <div class="stage s2">ACTION<span>เริ่มต้น</span></div>
+        <div class="stage s3">CONSULTATION<span>ปรึกษาแพทย์</span></div>
+        <div class="stage s4">DELIVERY<span>จัดส่งยา</span></div>
+        <div class="stage s5">FOLLOW UP<span>เภสัชกรติดตามผล</span></div>
+      </div>
+
+      <div class="flow-body">
+        <div class="flow-promo">
+          <div class="flow-logo">
+            <svg viewBox="0 0 40 40" width="20" height="20" fill="none">
+              <path d="M18 8C13.6 8 10 11.6 10 16V32C14.4 32 18 28.4 18 24V8Z" fill="#8A6753"/>
+              <path d="M21 8C21 8 27 8 27 12.5C27 15.5 24.3 17.5 21 17.5V8Z" fill="#8A6753"/>
+              <path d="M21 21.5C21 19 23 17 25.5 17C28 17 27 21 27 24C27 27.5 24.3 30 21 30V21.5Z" fill="#8A6753"/>
+            </svg>
+            <span>THE RITZ CLINIC</span>
+          </div>
+          <h5>จัดการน้ำหนักอย่างมั่นใจ ดูแลโดยทีมแพทย์</h5>
+          <ul>
+            <li>ปรึกษาแพทย์และพยาบาลดูแลแบบออนไลน์</li>
+            <li>รับยาได้เลยหลังให้คำปรึกษา</li>
+            <li>ระบบติดตามผลดูแลตลอด 24 ชั่วโมง</li>
+          </ul>
+          <div class="price">เริ่มต้นเพียง <b>฿990</b> /เดือน*</div>
+          <a href="#quiz" class="btn btn-primary js-open-quiz">ปรึกษาเลย</a>
+        </div>
+
+        <div class="flow-connect">
+          <div class="line-btn">LINE</div>
+          <div class="caption">แชทเริ่มต้น<br>ได้ทันที</div>
+        </div>
+
+        <div class="flow-track">
+          <div class="flow-arrow-bg"></div>
+          <div class="flow-stops">
+            <div class="flow-stop">
+              <div class="icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="8" cy="8" r="3"/><path d="M2 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/>
+                  <circle cx="17" cy="7" r="2.4"/><path d="M13 19c0-2.8 2-5 4.5-5s4.5 2.2 4.5 5"/>
+                </svg>
+              </div>
+              <p><b>ปรึกษาแพทย์ 15 นาที</b>โดยแพทย์เฉพาะทาง หรือไม่จำกัดเวลาโดยแพทย์ทั่วไป</p>
+            </div>
+            <div class="flow-stop">
+              <div class="icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2"/><path d="M10 2h4"/>
+                </svg>
+              </div>
+              <p><b>จัดส่งยาภายใน 90 นาที</b>ในเขตกรุงเทพฯ และปริมณฑล</p>
+            </div>
+            <div class="flow-stop">
+              <div class="icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="14" height="10" rx="2"/><path d="M3 20h14"/><path d="M10 14v6"/>
+                  <path d="M18 8l1.5 1.5L22 6.5"/>
+                </svg>
+              </div>
+              <p><b>เภสัชกรโทรติดตามผล</b>และส่งเอกสารการใช้ยาให้ทาง LINE</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p style="font-size:12px; color:#9a9a92; margin-top:16px;">*เว็บไซต์ตัวอย่างสำหรับการนำเสนอ ราคาและระยะเวลาเป็นข้อมูลสมมติ</p>
+    </div>
+  </section>
+
+  <section class="process" id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow" style="color:var(--sage);">เริ่มต้นได้ภายในไม่กี่นาที</div>
+        <h2>ขั้นตอนง่าย ๆ สู่การดูแลที่ต่อเนื่อง</h2>
+        <p>ระบบเทเลเฮลท์ที่ปลอดภัยและเป็นความลับ เชื่อมคุณกับแพทย์และร้านยาโดยตรง</p>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-num">01</div>
+          <div class="tl-content"><h4>ทำแบบทดสอบออนไลน์</h4><p>แพทย์ของคุณจะพิจารณาคำตอบอย่างเป็นความลับ เพื่อประเมินว่าโปรแกรมนี้เหมาะกับคุณหรือไม่</p></div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-num">02</div>
+          <div class="tl-content"><h4>พูดคุยกับแพทย์</h4><p>นัดวิดีโอคอลกับแพทย์ที่มีใบอนุญาต ในเวลาที่คุณสะดวก</p></div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-num">03</div>
+          <div class="tl-content"><h4>รับแผนการรักษา</h4><p>จัดส่งถึงหน้าบ้านพร้อมทุกสิ่งที่ต้องใช้เริ่มต้น</p></div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-num">04</div>
+          <div class="tl-content"><h4>ใช้สิทธิ์คอนเทนต์พิเศษ</h4><p>ปลดล็อกเครื่องมือติดตามผล บทความ และการซัพพอร์ตในแอป</p></div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-num">05</div>
+          <div class="tl-content"><h4>ติดตามผลตามต้องการ</h4><p>นัดพบแพทย์ได้ทุกเมื่อที่ต้องการ</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="stories">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">เรื่องราวความสำเร็จ</div>
+        <h2>การเปลี่ยนแปลงที่ยั่งยืน คือเป้าหมายที่แท้จริง</h2>
+        <p>สมาชิก The Ritz Clinic จำนวนมากยังคงรักษาน้ำหนักไว้ได้แม้จบโปรแกรมแล้ว</p>
+      </div>
+      <div class="story-grid">
+        <div class="story-card">
+          <div class="story-photo">อร</div>
+          <div class="story-body"><div class="name">อร</div><div class="loss">ลดไปแล้ว 18 กก.</div><div class="note">คงน้ำหนักได้ต่อเนื่อง 14 เดือน</div></div>
+        </div>
+        <div class="story-card">
+          <div class="story-photo">แนน</div>
+          <div class="story-body"><div class="name">แนน</div><div class="loss">ลดไปแล้ว 25 กก.</div><div class="note">สมาชิกปัจจุบันของ The Ritz Clinic</div></div>
+        </div>
+        <div class="story-card">
+          <div class="story-photo">พลอย</div>
+          <div class="story-body"><div class="name">พลอย</div><div class="loss">ลดไปแล้ว 16 กก.</div><div class="note">คงน้ำหนักได้ต่อเนื่อง 9 เดือน</div></div>
+        </div>
+        <div class="story-card">
+          <div class="story-photo">มิ้น</div>
+          <div class="story-body"><div class="name">มิ้น</div><div class="loss">ลดไปแล้ว 21 กก.</div><div class="note">คงน้ำหนักได้ต่อเนื่อง 11 เดือน</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">เสียงจากสมาชิก</div>
+        <h2>ความรู้สึกจากคนที่เคยลองมาแล้ว</h2>
+      </div>
+      <div class="quote-grid">
+        <div class="quote-card">
+          <div class="stars">★★★★★</div>
+          <p>"ดีใจที่ตัดสินใจลองดู มีทีมคอยซัพพอร์ตตลอด ไม่รู้สึกโดดเดี่ยวเลยค่ะ"</p>
+          <div class="who">— สมาชิก The Ritz Clinic</div>
+        </div>
+        <div class="quote-card">
+          <div class="stars">★★★★★</div>
+          <p>"ชอบตรงที่มีหมอคอยให้ความรู้และคอยเช็คอินตลอด ทำให้มีวินัยมากขึ้นค่ะ"</p>
+          <div class="who">— สมาชิก The Ritz Clinic</div>
+        </div>
+        <div class="quote-card">
+          <div class="stars">★★★★★</div>
+          <p>"การซัพพอร์ตดีกว่าที่คาดไว้มาก ไม่มีการตัดสิน มีแต่ทีมที่ช่วยให้ถึงเป้าหมาย"</p>
+          <div class="who">— สมาชิก The Ritz Clinic</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">คำถามที่พบบ่อย</div>
+        <h2>ยังมีคำถามอยู่ใช่ไหม</h2>
+      </div>
+      <div class="faq-list" id="faqList">
+        <div class="faq-item">
+          <div class="faq-q"><span>โปรแกรมของ The Ritz Clinic ได้รับการรับรองในประเทศไทยหรือไม่</span><span class="plus">+</span></div>
+          <div class="faq-a"><p>การรักษาทุกรูปแบบที่ให้บริการผ่าน The Ritz Clinic ผ่านการพิจารณาจากแพทย์ผู้มีใบอนุญาตเท่านั้น รายละเอียดการรักษาจะถูกอธิบายอย่างครบถ้วนในระหว่างการปรึกษาแพทย์</p></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q"><span>ราคาโปรแกรมเริ่มต้นเท่าไหร่ และรวมอะไรบ้าง</span><span class="plus">+</span></div>
+          <div class="faq-a"><p>ราคาจะแตกต่างกันตามแผนการรักษาและระดับการซัพพอร์ตที่เลือก ทุกแผนรวมค่าปรึกษาแพทย์ไม่จำกัดครั้ง เครื่องมือติดตามผลในแอป และสิทธิ์เข้าคอมมูนิตี้สมาชิก</p></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q"><span>รับประกันคืนเงิน 30 วันทำงานอย่างไร</span><span class="plus">+</span></div>
+          <div class="faq-a"><p>หากโปรแกรมไม่ตรงตามที่คาดหวัง สามารถยกเลิกได้ภายใน 30 วันแรกนับจากได้รับพัสดุแรก และขอคืนเงินตามเงื่อนไขที่กำหนด</p></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q"><span>ใครบ้างที่อาจไม่เหมาะกับโปรแกรมนี้</span><span class="plus">+</span></div>
+          <div class="faq-a"><p>แพทย์จะพิจารณาความเหมาะสมเป็นรายบุคคล โดยทั่วไปโปรแกรมนี้ไม่เหมาะกับผู้ที่กำลังตั้งครรภ์ ให้นมบุตร หรือวางแผนตั้งครรภ์ในเร็ว ๆ นี้ หากแพทย์ประเมินว่าไม่เหมาะสม จะได้รับเงินคืนเต็มจำนวน</p></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q"><span>เกิดอะไรขึ้นระหว่างแบบทดสอบและการปรึกษาแพทย์</span><span class="plus">+</span></div>
+          <div class="faq-a"><p>แบบทดสอบจะถามเกี่ยวกับสุขภาพ ไลฟ์สไตล์ และเป้าหมายของคุณ เพื่อให้แพทย์เข้าใจภาพรวมก่อนการปรึกษา จากนั้นแพทย์จะซักถามเพิ่มเติมและตอบทุกข้อสงสัยของคุณ</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="cta-band">
+        <h2>พร้อมเริ่มต้นเส้นทางของคุณหรือยัง</h2>
+        <p>ทำแบบทดสอบฟรีวันนี้ ใช้เวลาไม่ถึง 5 นาที ไม่มีข้อผูกมัด</p>
+        <a href="#" class="btn btn-primary js-open-quiz">เริ่มแบบทดสอบตอนนี้</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo" style="display:flex; align-items:center; gap:10px;">
+          <svg viewBox="0 0 40 40" fill="none" width="26" height="26">
+            <path d="M18 8C13.6 8 10 11.6 10 16V32C14.4 32 18 28.4 18 24V8Z" fill="#C3A896"/>
+            <path d="M21 8C21 8 27 8 27 12.5C27 15.5 24.3 17.5 21 17.5V8Z" fill="#C3A896"/>
+            <path d="M21 21.5C21 19 23 17 25.5 17C28 17 27 21 27 24C27 27.5 24.3 30 21 30V21.5Z" fill="#C3A896"/>
+          </svg>
+          <span>THE RITZ CLINIC</span>
+        </div>
+        <p style="font-size:13.5px; max-width:280px; color:rgba(251,247,240,0.6); margin-top:12px;">คลินิกดูแลสุขภาพผู้หญิงออนไลน์ โดยแพทย์ผู้มีใบอนุญาต</p>
+      </div>
+      <div>
+        <h5>บริการ</h5>
+        <ul>
+          <li><a href="#" class="js-info-link" data-title="ติดต่อเรา" data-body="ทีมงานพร้อมตอบทุกคำถามผ่านแชทในแอป หรืออีเมล support@theritzclinic.com (ตัวอย่างข้อมูลติดต่อสำหรับเว็บไซต์สาธิตนี้)">ติดต่อเรา</a></li>
+          <li><a href="#" class="js-info-link" data-title="ศูนย์ช่วยเหลือ" data-body="รวมคำถามที่พบบ่อยและวิธีใช้งานแอป — ส่วนนี้อยู่ระหว่างจัดทำเนื้อหาเพิ่มเติมสำหรับเว็บไซต์สาธิตนี้">ศูนย์ช่วยเหลือ</a></li>
+          <li><a href="#" class="js-info-link" data-title="คำนวณแคลอรี่" data-body="เครื่องมือคำนวณแคลอรี่กำลังอยู่ระหว่างพัฒนา จะเปิดให้ใช้งานเร็วๆ นี้">คำนวณแคลอรี่</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>เกี่ยวกับเรา</h5>
+        <ul>
+          <li><a href="#" class="js-info-link" data-title="เกี่ยวกับ The Ritz Clinic" data-body="The Ritz Clinic คือคลินิกดูแลสุขภาพผู้หญิงออนไลน์ โดยแพทย์ผู้มีใบอนุญาต — เว็บไซต์นี้เป็นตัวอย่างสำหรับการนำเสนอเท่านั้น">เกี่ยวกับ The Ritz Clinic</a></li>
+          <li><a href="#" class="js-info-link" data-title="ความปลอดภัยของผู้ป่วย" data-body="ข้อมูลด้านความปลอดภัยและมาตรฐานการรักษาจะแสดงในส่วนนี้ — อยู่ระหว่างจัดทำเนื้อหาสำหรับเว็บไซต์สาธิตนี้">ความปลอดภัยของผู้ป่วย</a></li>
+          <li><a href="#" class="js-info-link" data-title="ทีมแพทย์" data-body="ดูรายชื่อและประวัติแพทย์ทั้งหมดได้ในขั้นตอน &quot;เลือกแพทย์&quot; ของระบบจองคิว">ทีมแพทย์</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>กฎหมาย</h5>
+        <ul>
+          <li><a href="#" class="js-info-link" data-title="นโยบายความเป็นส่วนตัว" data-body="รายละเอียดนโยบายความเป็นส่วนตัวฉบับเต็มจะแสดงในส่วนนี้ — อยู่ระหว่างจัดทำเนื้อหาสำหรับเว็บไซต์สาธิตนี้">นโยบายความเป็นส่วนตัว</a></li>
+          <li><a href="#" class="js-info-link" data-title="ข้อกำหนดและเงื่อนไข" data-body="รายละเอียดข้อกำหนดและเงื่อนไขการใช้บริการฉบับเต็มจะแสดงในส่วนนี้ — อยู่ระหว่างจัดทำเนื้อหาสำหรับเว็บไซต์สาธิตนี้">ข้อกำหนดและเงื่อนไข</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 The Ritz Clinic. สงวนลิขสิทธิ์ทุกประการ</span>
+      <span style="display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
+        <span>เว็บไซต์ตัวอย่างสำหรับการนำเสนอ ไม่ใช่บริการทางการแพทย์จริง</span>
+        <button class="staff-link" id="staffLinkBtn">🩺 สำหรับแพทย์ / เจ้าหน้าที่</button>
+      </span>
+    </div>
+  </div>
+</footer>
+</div>
+
+<div class="modal-overlay" id="loginModal">
+  <div class="modal-card login-modal-card">
+    <div class="login-illus">
+      <button class="modal-close" id="modalClose" aria-label="ปิด">✕</button>
+      <div class="login-brand">
+        <svg viewBox="0 0 40 40" width="18" height="18" fill="none">
+          <path d="M18 8C13.6 8 10 11.6 10 16V32C14.4 32 18 28.4 18 24V8Z" fill="#fff"/>
+          <path d="M21 8C21 8 27 8 27 12.5C27 15.5 24.3 17.5 21 17.5V8Z" fill="#fff"/>
+          <path d="M21 21.5C21 19 23 17 25.5 17C28 17 27 21 27 24C27 27.5 24.3 30 21 30V21.5Z" fill="#fff"/>
+        </svg>
+        <span>THE RITZ CLINIC</span>
+      </div>
+      <svg viewBox="0 0 320 190" preserveAspectRatio="xMidYMax slice">
+        <ellipse cx="42" cy="185" rx="70" ry="30" fill="#ffffff" opacity="0.14"/>
+        <ellipse cx="10" cy="178" rx="40" ry="22" fill="#ffffff" opacity="0.16"/>
+        <ellipse cx="290" cy="188" rx="75" ry="28" fill="#ffffff" opacity="0.14"/>
+        <ellipse cx="320" cy="176" rx="42" ry="20" fill="#ffffff" opacity="0.16"/>
+        <g opacity="0.9">
+          <path d="M46 44l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#FFD166"/>
+          <path d="M266 30l2.4 6 6 2.4-6 2.4-2.4 6-2.4-6-6-2.4 6-2.4z" fill="#FFD166"/>
+          <circle cx="270" cy="70" r="3.5" fill="#ffffff"/>
+          <circle cx="52" cy="86" r="3" fill="#ffffff"/>
+        </g>
+        <g transform="translate(160,108)">
+          <ellipse cx="0" cy="66" rx="58" ry="9" fill="#3D2E22" opacity="0.18"/>
+          <rect x="-58" y="-6" width="116" height="72" rx="26" fill="#ffffff"/>
+          <rect x="-30" y="8" width="60" height="34" rx="12" fill="#EFE6DC"/>
+          <circle cx="-13" cy="24" r="5" fill="#6B5647"/>
+          <circle cx="13" cy="24" r="5" fill="#6B5647"/>
+          <path d="M-14 33 Q0 43 14 33" stroke="#6B5647" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <circle cx="-24" cy="30" r="6" fill="#FFC1CC" opacity="0.7"/>
+          <circle cx="24" cy="30" r="6" fill="#FFC1CC" opacity="0.7"/>
+          <rect x="-42" y="60" width="16" height="12" rx="6" fill="#ffffff"/>
+          <rect x="26" y="60" width="16" height="12" rx="6" fill="#ffffff"/>
+          <g transform="translate(52,-24) rotate(10)">
+            <rect x="-30" y="-14" width="60" height="28" rx="14" fill="#FFD166"/>
+            <text x="0" y="5" text-anchor="middle" font-family="'Noto Sans Thai', sans-serif" font-size="13" font-weight="700" fill="#7A4B00">-5 กก.</text>
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <div class="login-form-wrap">
+      <h3>สวัสดี! 👋</h3>
+      <p class="sub">เข้าสู่ระบบเพื่อดูแผนการรักษาและติดตามความคืบหน้าของคุณ</p>
+
+      <form id="loginForm">
+        <div class="field">
+          <label for="loginEmail">อีเมล</label>
+          <input type="email" id="loginEmail" placeholder="you@example.com" required>
+        </div>
+        <div class="field">
+          <label for="loginPassword">รหัสผ่าน</label>
+          <input type="password" id="loginPassword" placeholder="••••••••" required>
+        </div>
+        <div class="field-row"><a href="#" class="js-info-link" data-title="ลืมรหัสผ่าน" data-body="ระบบรีเซ็ตรหัสผ่านทางอีเมลจะพร้อมใช้งานเร็วๆ นี้ ในระหว่างนี้ติดต่อทีมงานผ่านหน้า &quot;ติดต่อเรา&quot; ได้เลย">ลืมรหัสผ่าน?</a></div>
+        <button type="submit" class="btn btn-primary pill-btn">เข้าสู่ระบบ</button>
+      </form>
+
+      <div class="modal-divider">หรือเข้าสู่ระบบผ่าน</div>
+      <div class="social-row">
+        <button class="social-circle" id="fbLoginBtn" aria-label="เข้าสู่ระบบด้วย Facebook">
+          <svg viewBox="0 0 24 24" fill="#1877F2"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12"/></svg>
+        </button>
+        <button class="social-circle" id="googleLoginBtn" aria-label="เข้าสู่ระบบด้วย Google">
+          <svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22 12.2c0-.7-.06-1.4-.18-2H12v3.9h5.6a4.8 4.8 0 0 1-2.1 3.2v2.6h3.4C20.9 18 22 15.4 22 12.2z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.7-2.4l-3.4-2.6c-.9.6-2.1 1-3.3 1-2.6 0-4.8-1.7-5.6-4.1H3v2.6A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.4 13.9a6 6 0 0 1 0-3.8V7.5H3a10 10 0 0 0 0 9z"/><path fill="#EA4335" d="M12 6.4c1.5 0 2.8.5 3.8 1.5l2.9-2.9C16.9 3.3 14.6 2.4 12 2.4A10 10 0 0 0 3 7.5l3.4 2.6C7.2 8 9.4 6.4 12 6.4z"/></svg>
+        </button>
+        <button class="social-circle" id="lineLoginBtn" aria-label="เข้าสู่ระบบด้วย LINE">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#06C755"/><path fill="#fff" d="M18.4 11.2c0-3-3-5.4-6.4-5.4s-6.4 2.4-6.4 5.4c0 2.7 2.4 5 5.6 5.3.2 0 .5.2.6.4l-.1 1c0 .1-.1.4.3.3.4-.1 2.3-1.4 3.1-2.4 2-1 3.3-2.6 3.3-4.6z"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-notice" id="modalNotice">นี่คือหน้าเว็บตัวอย่าง ยังไม่เชื่อมต่อระบบเข้าสู่ระบบจริง</div>
+
+      <p class="modal-footer-text">ยังไม่มีบัญชี? <a href="#quiz" class="js-open-quiz">เริ่มแบบทดสอบที่นี่</a></p>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="staffLoginModal">
+  <div class="modal-card">
+    <button class="modal-close" id="staffModalClose" aria-label="ปิด">✕</button>
+    <div class="modal-logo">
+      <svg viewBox="0 0 40 40" width="20" height="20" fill="none">
+        <path d="M18 8C13.6 8 10 11.6 10 16V32C14.4 32 18 28.4 18 24V8Z" fill="#8A6753"/>
+        <path d="M21 8C21 8 27 8 27 12.5C27 15.5 24.3 17.5 21 17.5V8Z" fill="#8A6753"/>
+        <path d="M21 21.5C21 19 23 17 25.5 17C28 17 27 21 27 24C27 27.5 24.3 30 21 30V21.5Z" fill="#8A6753"/>
+      </svg>
+      <span>THE RITZ CLINIC · STAFF</span>
+    </div>
+    <h3>เข้าสู่ระบบเจ้าหน้าที่</h3>
+    <p class="sub">สำหรับแพทย์และเจ้าหน้าที่คลินิกเท่านั้น</p>
+    <form id="staffLoginForm" autocomplete="off">
+      <div class="field">
+        <label for="staffEmail">อีเมลเจ้าหน้าที่</label>
+        <input type="email" id="staffEmail" placeholder="doctor@theritzclinic.com" value="doctor@theritzclinic.com" autocomplete="off" required>
+      </div>
+      <div class="field">
+        <label for="staffPassword">รหัสผ่าน</label>
+        <input type="password" id="staffPassword" placeholder="••••••••" value="doctor1234" autocomplete="current-password" required>
+      </div>
+      <button type="submit" class="btn btn-primary" id="staffSubmitBtn">เข้าสู่ระบบหลังบ้าน</button>
+    </form>
+    <p class="modal-footer-text">เป็นผู้ป่วยใช่ไหม? <a href="#" id="backToPatientLogin">เข้าสู่ระบบที่นี่</a></p>
+  </div>
+</div>
+
+<div id="dashboardView">
+  <header class="app-topbar">
+    <div class="wrap app-topbar-row">
+      <div class="app-brand-mark">
+        <svg viewBox="0 0 40 40" width="22" height="22" fill="none">
+          <path d="M18 8C13.6 8 10 11.6 10 16V32C14.4 32 18 28.4 18 24V8Z" fill="#8A6753"/>
+          <path d="M21 8C21 8 27 8 27 12.5C27 15.5 24.3 17.5 21 17.5V8Z" fill="#8A6753"/>
+          <path d="M21 21.5C21 19 23 17 25.5 17C28 17 27 21 27 24C27 27.5 24.3 30 21 30V21.5Z" fill="#8A6753"/>
+        </svg>
+        <span>The Ritz Clinic</span>
+      </div>
+      <div class="app-topbar-actions">
+        <div class="app-avatar" id="dashAvatar">?</div>
+        <button class="app-icon-btn" id="logoutBtn" aria-label="ออกจากระบบ" title="ออกจากระบบ">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap app-greeting">
+    <div class="eyebrow">พื้นที่ส่วนตัวของคุณ</div>
+    <h2>สวัสดี, <span id="dashUserName">คุณสมาชิก</span> 👋</h2>
+    <p>ภาพรวมแผนการรักษา การนัดหมาย และการจัดส่งของคุณ</p>
+  </div>
+
+  <div class="wrap">
+    <div class="hero-illus-card">
+      <svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid meet">
+        <ellipse cx="30" cy="140" rx="55" ry="20" fill="#1D4ED8" opacity="0.05"/>
+        <ellipse cx="292" cy="138" rx="60" ry="20" fill="#1D4ED8" opacity="0.05"/>
+        <path d="M42 40l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#FFD166"/>
+        <path d="M270 24l2.4 6 6 2.4-6 2.4-2.4 6-2.4-6-6-2.4 6-2.4z" fill="#FFD166"/>
+        <circle cx="278" cy="62" r="3.2" fill="#BFDBFE"/>
+        <circle cx="48" cy="80" r="3" fill="#BFDBFE"/>
+        <g transform="translate(160,80)">
+          <ellipse cx="0" cy="52" rx="60" ry="9" fill="#1D4ED8" opacity="0.08"/>
+          <rect x="-60" y="-18" width="120" height="72" rx="26" fill="#ffffff" stroke="#E3EEFD" stroke-width="1.5"/>
+          <rect x="-32" y="-4" width="64" height="36" rx="13" fill="#DCEAFE"/>
+          <circle cx="-14" cy="13" r="5.2" fill="#1D4ED8"/>
+          <circle cx="14" cy="13" r="5.2" fill="#1D4ED8"/>
+          <path d="M-15 23 Q0 34 15 23" stroke="#1D4ED8" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <circle cx="-26" cy="18" r="6" fill="#FFC1CC" opacity="0.7"/>
+          <circle cx="26" cy="18" r="6" fill="#FFC1CC" opacity="0.7"/>
+          <rect x="-44" y="46" width="17" height="12" rx="6" fill="#ffffff" stroke="#E3EEFD" stroke-width="1.5"/>
+          <rect x="27" y="46" width="17" height="12" rx="6" fill="#ffffff" stroke="#E3EEFD" stroke-width="1.5"/>
+          <g transform="translate(58,-36) rotate(8)">
+            <rect x="-30" y="-14" width="60" height="28" rx="14" fill="#FFD166"/>
+            <text x="0" y="5" text-anchor="middle" font-family="'Noto Sans Thai', sans-serif" font-size="13" font-weight="700" fill="#7A4B00">-5 กก.</text>
+          </g>
+        </g>
+      </svg>
+      <div class="hg-tagline">เราพร้อมอยู่เคียงข้างคุณ<br>ทุกก้าวของการลดน้ำหนัก</div>
+    </div>
+  </div>
+
+  <div class="wrap app-quick-actions">
+    <button class="qa-item" id="bookBtn">
+      <span class="qa-icon qa-icon-1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+      </span>
+      <span class="qa-label">จองคิว</span>
+    </button>
+    <button class="qa-item" id="chatBtn">
+      <span class="qa-icon qa-icon-2">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      </span>
+      <span class="qa-label">แชทหมอ</span>
+    </button>
+    <a href="#apptSection" class="qa-item">
+      <span class="qa-icon qa-icon-3">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8.5 15l2 2 4-4.5"/></svg>
+      </span>
+      <span class="qa-label">นัดหมาย</span>
+    </a>
+  </div>
+
+  <div class="wrap app-content">
+    <div class="dash-card">
+      <h4>แผนการรักษาปัจจุบัน</h4>
+      <div class="dash-plan">
+        <div>
+          <div class="name">แผนดูแลน้ำหนักต่อเนื่อง</div>
+          <div class="meta">เริ่มเมื่อ 12 ก.ค. 2569 · แพทย์ผู้ดูแล: พญ. อารียา</div>
+        </div>
+        <span class="status">ใช้งานอยู่</span>
+      </div>
+      <div class="dash-row"><span class="l">นัดปรึกษาแพทย์ครั้งถัดไป</span><span class="r" id="nextApptRow">5 ส.ค. 2569, 14:00 น.</span></div>
+      <div class="dash-row"><span class="l">การติดตามผลจากเภสัชกร</span><span class="r">นัดหมายแล้ว</span></div>
+    </div>
+
+    <div class="dash-card" id="apptSection">
+      <h4>นัดหมายของฉัน</h4>
+      <div id="apptList"></div>
+    </div>
+
+    <div class="dash-card" style="padding:24px 26px;">
+      <h4>เอกสารและใบสั่งยา</h4>
+      <div class="dash-empty">
+        <div class="icn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:26px; height:26px;"><path d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5"/></svg>
+        </div>
+        ยังไม่มีเอกสารในตอนนี้<br>เอกสารจะปรากฏที่นี่หลังพบแพทย์ครั้งถัดไป
+      </div>
+    </div>
+  </div>
+
+  <nav class="app-bottom-nav">
+    <div class="app-bottom-nav-inner">
+      <button class="bn-item active" id="bnHomeBtn">
+        <span class="bn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V10"/></svg></span>
+        หน้าแรก
+      </button>
+      <a href="#apptSection" class="bn-item">
+        <span class="bn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></span>
+        นัดหมาย
+      </a>
+      <button class="bn-item" id="bottomChatBtn">
+        <span class="bn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
+        แชท
+      </button>
+    </div>
+  </nav>
+</div>
+
+<div id="adminView">
+  <div class="admin-header">
+    <div class="wrap">
+      <div class="logo-text" style="display:flex; flex-direction:column; line-height:1.1; font-size:17px; font-weight:700; letter-spacing:0.04em; color:var(--ivory);">
+        THE RITZ<small style="font-size:9px; font-weight:600; letter-spacing:0.28em; color:var(--sage);">CLINIC · STAFF PORTAL</small>
+      </div>
+      <div class="admin-header-actions">
+        <button class="btn btn-ghost" id="backToSiteBtn" style="border-color:rgba(251,247,240,0.4); color:var(--ivory);">ดูหน้าบ้าน</button>
+        <button class="dash-logout" id="adminLogoutBtn">ออกจากระบบ</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap dash-hero">
+    <div class="eyebrow">พื้นที่เจ้าหน้าที่</div>
+    <h2>สวัสดี, <span id="adminUserName">คุณหมอ</span></h2>
+    <p>ภาพรวมคิวคนไข้และการตรวจสอบการชำระเงินวันนี้</p>
+  </div>
+
+  <div class="wrap">
+    <div class="admin-section-tabs" id="adminSectionTabs">
+      <div class="admin-tab active" data-section="queue">คิวและนัดหมาย</div>
+      <div class="admin-tab" data-section="delivery">การจัดส่งยา</div>
+      <div class="admin-tab" data-section="settings">ตั้งค่าแพทย์</div>
+    </div>
+
+    <div id="adminQueueSection">
+      <div class="admin-stats">
+        <div class="stat-card"><div class="num" id="statUpcoming">0</div><div class="lbl">นัดที่กำลังจะถึง</div></div>
+        <div class="stat-card"><div class="num" id="statPending">0</div><div class="lbl">รอตรวจสอบสลิป</div></div>
+        <div class="stat-card"><div class="num" id="statDone">0</div><div class="lbl">เสร็จสิ้นแล้ว</div></div>
+        <div class="stat-card"><div class="num">฿<span id="statRevenue">0</span></div><div class="lbl">รายได้วันนี้ (โดยประมาณ)</div></div>
+      </div>
+
+      <div class="admin-tabs" id="adminTabs">
+        <div class="admin-tab active" data-filter="all">ทั้งหมด</div>
+        <div class="admin-tab" data-filter="pending_payment">รอตรวจสอบสลิป</div>
+        <div class="admin-tab" data-filter="upcoming">กำลังจะถึง</div>
+        <div class="admin-tab" data-filter="done">เสร็จสิ้น</div>
+        <div class="admin-tab" data-filter="cancelled">ยกเลิก</div>
+      </div>
+
+      <div id="adminList" style="padding-bottom:80px;"></div>
+    </div>
+
+    <div id="adminDeliverySection" style="display:none; padding-bottom:80px;">
+      <div class="admin-stats">
+        <div class="stat-card"><div class="num" id="statDelivPreparing">0</div><div class="lbl">กำลังเตรียม/แพ็ค</div></div>
+        <div class="stat-card"><div class="num" id="statDelivTransit">0</div><div class="lbl">อยู่ระหว่างนำส่ง</div></div>
+        <div class="stat-card"><div class="num" id="statDelivDone">0</div><div class="lbl">จัดส่งสำเร็จ</div></div>
+      </div>
+      <div id="adminDeliveryList"></div>
+    </div>
+
+    <div id="adminSettingsSection" style="display:none; padding-bottom:80px;">
+      <div class="dash-card">
+        <h4>รายชื่อแพทย์และการตั้งค่า</h4>
+        <p style="font-size:13px; color:#8a8a83; margin:-8px 0 16px;">แก้ไขชื่อ สาขา สถานะ ราคา และโปรโมชันที่จะแสดงในหน้าจองคิวของผู้ป่วยแบบเรียลไทม์</p>
+        <div id="doctorSettingsList"></div>
+        <button class="btn btn-ghost" id="addDoctorBtn">+ เพิ่มแพทย์ใหม่</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="doctorProfileModal">
+  <div class="modal-card" style="max-width:380px;">
+    <button class="modal-close" id="profileClose" aria-label="ปิด">✕</button>
+    <div style="display:flex; align-items:center; gap:14px; margin-bottom:18px;">
+      <div class="doc-avatar" id="profileAvatar" style="width:56px; height:56px; font-size:18px;">-</div>
+      <div>
+        <div style="font-weight:700; color:var(--forest); font-size:16.5px;" id="profileName">-</div>
+        <div style="font-size:13px; color:#8a8a83; margin-top:2px;" id="profileSpec">-</div>
+      </div>
+    </div>
+    <div class="doc-rating" id="profileRating" style="margin-bottom:16px;"></div>
+    <p class="sub" id="profileBio" style="margin-bottom:20px;"></p>
+    <button class="btn btn-primary" id="profileSelectBtn" style="width:100%; justify-content:center;">เลือกแพทย์ท่านนี้</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="infoModal">
+  <div class="modal-card" style="max-width:380px;">
+    <button class="modal-close" id="infoClose" aria-label="ปิด">✕</button>
+    <h3 id="infoTitle">หัวข้อ</h3>
+    <p class="sub" id="infoBody" style="margin-bottom:0;">รายละเอียด</p>
+  </div>
+</div>
+
+<div class="modal-overlay" id="quizModal">
+  <div class="modal-card" style="max-width:440px;">
+    <button class="modal-close" id="quizClose" aria-label="ปิด">✕</button>
+
+    <div class="step-indicator" id="quizStepIndicator">
+      <div class="step-dot active" data-qdot="1">1</div><div class="step-line"></div>
+      <div class="step-dot" data-qdot="2">2</div><div class="step-line"></div>
+      <div class="step-dot" data-qdot="3">3</div>
+    </div>
+
+    <div class="booking-step active" data-qstep="1">
+      <h3>เป้าหมายของคุณคืออะไร</h3>
+      <p class="sub">เลือกเป้าหมายหลักที่อยากโฟกัส</p>
+      <div class="quiz-options">
+        <button class="quiz-opt" data-q="goal" data-value="ลดน้ำหนักอย่างยั่งยืน">ลดน้ำหนักอย่างยั่งยืน</button>
+        <button class="quiz-opt" data-q="goal" data-value="ควบคุมน้ำหนักให้คงที่">ควบคุมน้ำหนักให้คงที่</button>
+        <button class="quiz-opt" data-q="goal" data-value="ปรับพฤติกรรมการกินและออกกำลังกาย">ปรับพฤติกรรมการกินและออกกำลังกาย</button>
+      </div>
+    </div>
+
+    <div class="booking-step" data-qstep="2">
+      <h3>ระดับกิจกรรมในแต่ละวัน</h3>
+      <p class="sub">ช่วยให้แพทย์ประเมินแผนได้แม่นยำขึ้น</p>
+      <div class="quiz-options">
+        <button class="quiz-opt" data-q="activity" data-value="นั่งทำงานเป็นหลัก ออกกำลังกายน้อย">นั่งทำงานเป็นหลัก ออกกำลังกายน้อย</button>
+        <button class="quiz-opt" data-q="activity" data-value="ออกกำลังกาย 1-3 วัน/สัปดาห์">ออกกำลังกาย 1-3 วัน/สัปดาห์</button>
+        <button class="quiz-opt" data-q="activity" data-value="ออกกำลังกายเป็นประจำ 4+ วัน/สัปดาห์">ออกกำลังกายเป็นประจำ 4+ วัน/สัปดาห์</button>
+      </div>
+    </div>
+
+    <div class="booking-step" data-qstep="3">
+      <h3>อยากเห็นผลภายในกี่เดือน</h3>
+      <p class="sub">ข้อมูลนี้จะช่วยแพทย์ออกแบบแผนที่เหมาะกับคุณ</p>
+      <div class="quiz-options">
+        <button class="quiz-opt" data-q="duration" data-value="เร็วที่สุดเท่าที่ทำได้">เร็วที่สุดเท่าที่ทำได้</button>
+        <button class="quiz-opt" data-q="duration" data-value="ภายใน 3 เดือน">ภายใน 3 เดือน</button>
+        <button class="quiz-opt" data-q="duration" data-value="ค่อยเป็นค่อยไป 6 เดือนขึ้นไป">ค่อยเป็นค่อยไป 6 เดือนขึ้นไป</button>
+      </div>
+    </div>
+
+    <div class="booking-step" data-qstep="4">
+      <div class="success-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:26px;height:26px;"><path d="M20 6L9 17l-5-5"/></svg></div>
+      <h3 style="text-align:center;">แผนที่แนะนำสำหรับคุณ</h3>
+      <p class="sub" style="text-align:center;">จากคำตอบของคุณ ทีมแพทย์แนะนำแผนดูแลน้ำหนักต่อเนื่อง พร้อมติดตามผลใกล้ชิด</p>
+      <div class="confirm-summary">
+        <div class="row"><span class="l">เป้าหมาย</span><span class="r" id="quizSumGoal">-</span></div>
+        <div class="row"><span class="l">ระดับกิจกรรม</span><span class="r" id="quizSumActivity">-</span></div>
+        <div class="row"><span class="l">ระยะเวลาที่คาดหวัง</span><span class="r" id="quizSumDuration">-</span></div>
+      </div>
+      <button class="btn btn-primary" id="quizToLogin" style="width:100%; justify-content:center;">เข้าสู่ระบบเพื่อจองคิว</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="chatModal">
+  <div class="modal-card chat-card">
+    <div class="chat-header">
+      <div class="doctor-avatar" id="chatDoctorAvatar">อร</div>
+      <div class="who">
+        <div class="name" id="chatDoctorName">ทีมแพทย์ The Ritz Clinic</div>
+        <div class="status"><span class="dot"></span>ออนไลน์</div>
+      </div>
+      <button class="chat-close" id="chatClose" aria-label="ปิด">✕</button>
+    </div>
+    <div class="chat-body" id="chatBody"></div>
+    <div class="chat-input-bar">
+      <input type="text" id="chatInput" placeholder="พิมพ์ข้อความ...">
+      <button class="chat-send" id="chatSend"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:17px;height:17px;"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<div class="slip-preview-overlay" id="slipPreviewOverlay">
+  <button class="slip-preview-close" id="slipPreviewClose">✕</button>
+  <img id="slipPreviewImg" src="" alt="สลิปการโอนเงิน">
+</div>
+
+<div class="modal-overlay" id="bookingModal">
+  <div class="modal-card booking-card">
+    <button class="modal-close" id="bookingClose" aria-label="ปิด">✕</button>
+
+    <div class="step-indicator">
+      <div class="step-dot active" data-dot="1">1</div><div class="step-line"></div>
+      <div class="step-dot" data-dot="2">2</div><div class="step-line"></div>
+      <div class="step-dot" data-dot="3">3</div><div class="step-line"></div>
+      <div class="step-dot" data-dot="4">4</div>
+    </div>
+
+    <!-- STEP 1: เลือกแพทย์ -->
+    <div class="booking-step active" data-step="1">
+      <h3>เลือกแพทย์</h3>
+      <p class="sub">เลือกแพทย์ที่ต้องการปรึกษาในครั้งนี้</p>
+
+      <div id="doctorCardsContainer"></div>
+
+      <div class="booking-nav">
+        <button class="btn btn-primary" id="toStep2" disabled>ถัดไป</button>
+      </div>
+    </div>
+
+    <!-- STEP 2: เลือกวันเวลา -->
+    <div class="booking-step" data-step="2">
+      <h3>เลือกวันและเวลา</h3>
+      <p class="sub">เลือกวันที่และช่วงเวลาที่คุณสะดวก</p>
+      <div class="date-scroller" id="dateScroller"></div>
+      <div class="slot-grid" id="slotGrid">
+        <div class="slot-btn" data-time="09:00">09:00</div>
+        <div class="slot-btn" data-time="10:30">10:30</div>
+        <div class="slot-btn" data-time="13:00">13:00</div>
+        <div class="slot-btn" data-time="14:30">14:30</div>
+        <div class="slot-btn" data-time="16:00">16:00</div>
+        <div class="slot-btn" data-time="17:30">17:30</div>
+      </div>
+      <div class="booking-nav">
+        <button class="btn btn-ghost" id="backStep1">ย้อนกลับ</button>
+        <button class="btn btn-primary" id="toStep3" disabled>ถัดไป</button>
+      </div>
+    </div>
+
+    <!-- STEP 3: ชำระเงิน -->
+    <div class="booking-step" data-step="3">
+      <h3>ชำระเงิน</h3>
+      <p class="sub">โอนเงินตามยอดด้านล่าง แล้วแนบสลิปเพื่อยืนยัน</p>
+      <div class="pay-box">
+        <div class="amount" id="payAmount">฿990.00</div>
+        <div class="row"><span class="l">ธนาคาร</span><span class="r">กรุงเทพ (Bangkok Bank)</span></div>
+        <div class="row"><span class="l">ชื่อบัญชี</span><span class="r">บจก. เดอะ ริทซ์ คลินิก</span></div>
+        <div class="row"><span class="l">เลขบัญชี</span><span class="r">123-4-56789-0</span></div>
+      </div>
+      <label class="upload-box" id="uploadBox">
+        <div id="uploadContent" style="display:flex; align-items:center; justify-content:center; gap:8px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="17" height="17"><path d="M21.4 11.6 12.6 20.4a5 5 0 0 1-7.1-7.1L14.6 4.2a3.5 3.5 0 0 1 5 5L10.4 18.4a2 2 0 0 1-2.8-2.8L16 7.2"/></svg> แตะเพื่ออัปโหลดสลิปการโอนเงิน</div>
+        <input type="file" id="slipInput" accept="image/*">
+      </label>
+      <div class="booking-nav">
+        <button class="btn btn-ghost" id="backStep2">ย้อนกลับ</button>
+        <button class="btn btn-primary" id="toStep4" disabled>ยืนยันการจอง</button>
+      </div>
+    </div>
+
+    <!-- STEP 4: สำเร็จ -->
+    <div class="booking-step" data-step="4">
+      <div class="success-icon">✓</div>
+      <h3 style="text-align:center;">จองคิวสำเร็จ</h3>
+      <p class="sub" style="text-align:center;">ทีมงานจะตรวจสอบสลิปและยืนยันการนัดหมายภายใน 30 นาที ทาง LINE</p>
+      <div class="confirm-summary">
+        <div class="row"><span class="l">แพทย์</span><span class="r" id="sumDoctor">–</span></div>
+        <div class="row"><span class="l">วันที่</span><span class="r" id="sumDate">–</span></div>
+        <div class="row"><span class="l">เวลา</span><span class="r" id="sumTime">–</span></div>
+        <div class="row"><span class="l">ยอดชำระ</span><span class="r" id="sumAmount">฿990.00</span></div>
+      </div>
+      <button class="btn btn-primary" id="bookingDone" style="width:100%; justify-content:center;">เสร็จสิ้น</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Mobile menu
+  const burgerBtn = document.getElementById('burgerBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const mobileClose = document.getElementById('mobileClose');
+  const mobileLoginBtn = document.getElementById('mobileLoginBtn');
+
+  function openMobileMenu(){
+    mobileMenu.classList.add('open');
+    burgerBtn.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeMobileMenu(){
+    mobileMenu.classList.remove('open');
+    burgerBtn.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  burgerBtn.addEventListener('click', ()=>{
+    mobileMenu.classList.contains('open') ? closeMobileMenu() : openMobileMenu();
+  });
+  mobileClose.addEventListener('click', closeMobileMenu);
+  mobileMenu.addEventListener('click', (e)=>{ if(e.target === mobileMenu) closeMobileMenu(); });
+  document.querySelectorAll('.mp-links a, .mp-ctas a[href^="#quiz"]').forEach(a=>{
+    a.addEventListener('click', closeMobileMenu);
+  });
+  mobileLoginBtn.addEventListener('click', (e)=>{
+    e.preventDefault();
+    closeMobileMenu();
+    document.getElementById('loginBtn').click();
+  });
+  document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') closeMobileMenu(); });
+
+  // marquee content
+  const words = ["ดูแลโดยแพทย์ผู้มีใบอนุญาต", "จัดส่งทั่วประเทศแบบมิดชิด", "หมอพร้อมซัพพอร์ตทุกวัน", "รับประกันคืนเงิน 30 วัน", "สมาชิกกว่า 50,000 คนทั่วประเทศ"];
+  const m = document.getElementById('marquee');
+  const content = words.join(" &nbsp; • &nbsp; ");
+  m.innerHTML = content + " &nbsp; • &nbsp; " + content;
+
+  // slider
+  const slider = document.getElementById('wSlider');
+  const wVal = document.getElementById('wVal');
+  const lossVal = document.getElementById('lossVal');
+  function updateSlider(){
+    const w = parseInt(slider.value);
+    wVal.textContent = w + " กก.";
+    const loss = (w * 0.12).toFixed(1);
+    lossVal.textContent = loss + " กก.";
+  }
+  slider.addEventListener('input', updateSlider);
+  updateSlider();
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-item').forEach(item=>{
+    item.querySelector('.faq-q').addEventListener('click', ()=>{
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+      if(!isOpen) item.classList.add('open');
+    });
+  });
+
+  // Login modal
+  const loginBtn = document.getElementById('loginBtn');
+  const loginModal = document.getElementById('loginModal');
+  const modalClose = document.getElementById('modalClose');
+  const loginForm = document.getElementById('loginForm');
+  const modalNotice = document.getElementById('modalNotice');
+  const lineLoginBtn = document.getElementById('lineLoginBtn');
+  const siteView = document.getElementById('siteView');
+  const dashboardView = document.getElementById('dashboardView');
+  const dashUserName = document.getElementById('dashUserName');
+  const logoutBtn = document.getElementById('logoutBtn');
+
+  function openModal(){
+    loginModal.classList.add('open');
+    modalNotice.classList.remove('show');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(){
+    loginModal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function goToDashboard(name){
+    closeModal();
+    siteView.style.display = 'none';
+    dashboardView.style.display = 'block';
+    const displayName = name || 'คุณสมาชิก';
+    dashUserName.textContent = displayName;
+    const avatarEl = document.getElementById('dashAvatar');
+    if(avatarEl) avatarEl.textContent = displayName.replace('คุณ','').trim().slice(0,2) || '?';
+    window.scrollTo(0,0);
+  }
+  function backToSite(){
+    dashboardView.style.display = 'none';
+    siteView.style.display = '';
+    window.scrollTo(0,0);
+  }
+
+  loginBtn.addEventListener('click', (e)=>{ e.preventDefault(); openModal(); });
+
+  // Appointments: state + render (shared between patient dashboard and staff backend)
+  let appointments = [
+    { id:1, mine:true, patientName:'คุณสมาชิก', doctor:'พญ. อารียา สุขสวัสดิ์', price:990, dateLabel:'12/7/2569', time:'10:00', status:'done', slip:null },
+    { id:2, mine:true, patientName:'คุณสมาชิก', doctor:'พญ. อารียา สุขสวัสดิ์', price:990, dateLabel:'5/8/2569', time:'14:00', status:'upcoming', slip:null },
+    { id:3, mine:false, patientName:'คุณนภัส ใจดี', doctor:'นพ. ธนกร วิริยะ', price:790, dateLabel:'2/8/2569', time:'13:00', status:'pending_payment', slip:null },
+    { id:4, mine:false, patientName:'คุณกมลชนก ศรีสุข', doctor:'พญ. ปิยะดา เจริญพร', price:890, dateLabel:'3/8/2569', time:'09:00', status:'pending_payment', slip:null },
+    { id:5, mine:false, patientName:'คุณวรรณา พงษ์ไทย', doctor:'พญ. อารียา สุขสวัสดิ์', price:990, dateLabel:'20/7/2569', time:'11:00', status:'cancelled', slip:null }
+  ];
+  let apptIdCounter = 6;
+  const apptList = document.getElementById('apptList');
+  const statusLabel = { upcoming:'กำลังจะถึง', done:'เสร็จสิ้น', cancelled:'ยกเลิกแล้ว', pending_payment:'รอตรวจสอบสลิป' };
+
+  function renderAppointments(){
+    const mineList = appointments.filter(a => a.mine);
+    if(mineList.length === 0){
+      apptList.innerHTML = '<div class="appt-empty">ยังไม่มีนัดหมาย</div>';
+    } else {
+      apptList.innerHTML = mineList.map(a => `
+        <div class="appt-item">
+          <div class="appt-info">
+            <div class="doc">${a.doctor}</div>
+            <div class="dt">${a.dateLabel} · ${a.time} น.</div>
+          </div>
+          <div class="appt-right">
+            <span class="appt-status ${a.status}">${statusLabel[a.status]}</span>
+            ${(a.status === 'upcoming' || a.status === 'pending_payment') ? `<button class="appt-cancel" data-id="${a.id}">ยกเลิก</button>` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+    apptList.querySelectorAll('.appt-cancel').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const id = parseInt(btn.dataset.id);
+        const appt = appointments.find(a => a.id === id);
+        if(appt) appt.status = 'cancelled';
+        renderAppointments();
+        updateNextApptSummary();
+        if(typeof renderAdminList === 'function') renderAdminList();
+      });
+    });
+  }
+  function updateNextApptSummary(){
+    const nextAppt = document.getElementById('nextApptRow');
+    const upcoming = appointments.find(a => a.mine && (a.status === 'upcoming' || a.status === 'pending_payment'));
+    if(!nextAppt) return;
+    if(!upcoming){ nextAppt.textContent = 'ไม่มีนัดหมาย'; return; }
+    nextAppt.textContent = `${upcoming.dateLabel}, ${upcoming.time} น.${upcoming.status === 'pending_payment' ? ' (รอตรวจสอบการชำระเงิน)' : ''}`;
+  }
+  renderAppointments();
+  updateNextApptSummary();
+
+  // Delivery tracking: shared state between patient view and staff backend
+  const deliveryStages = ['preparing','packed','shipped','out_for_delivery','delivered'];
+  const deliveryStageLabel = { preparing:'กำลังเตรียมยา', packed:'แพ็คเสร็จแล้ว', shipped:'ออกจากคลังสินค้า', out_for_delivery:'กำลังนำส่ง', delivered:'จัดส่งสำเร็จ' };
+  const deliveryStageShort = { preparing:'เตรียมยา', packed:'แพ็คของ', shipped:'ออกคลัง', out_for_delivery:'นำส่ง', delivered:'สำเร็จ' };
+  let deliveries = [
+    { id:1, mine:true, patientName:'คุณสมาชิก', items:'ชุดเริ่มต้นการรักษา', status:'delivered', courier:'Kerry Express', trackingNo:'RITZ00123TH', updatedLabel:'20/7/2569' },
+    { id:2, mine:true, patientName:'คุณสมาชิก', items:'ยาต่อเนื่องเดือนที่ 2', status:'packed', courier:'Kerry Express', trackingNo:'RITZ00456TH', updatedLabel:'2/8/2569' },
+    { id:3, mine:false, patientName:'คุณนภัส ใจดี', items:'ชุดเริ่มต้นการรักษา', status:'out_for_delivery', courier:'Grab Express', trackingNo:'RITZ00789TH', updatedLabel:'3/8/2569' },
+    { id:4, mine:false, patientName:'คุณกมลชนก ศรีสุข', items:'ยาต่อเนื่องเดือนที่ 1', status:'preparing', courier:'-', trackingNo:'-', updatedLabel:'3/8/2569' }
+  ];
+  let deliveryIdCounter = 5;
+  const deliveryList = document.getElementById('deliveryList');
+
+  function renderDeliveries(){
+    if(!deliveryList) return;
+    const mineList = deliveries.filter(d => d.mine);
+    if(mineList.length === 0){
+      deliveryList.innerHTML = '<div class="appt-empty">ยังไม่มีรายการจัดส่ง</div>';
+    } else {
+      deliveryList.innerHTML = mineList.map(d => {
+        const idx = deliveryStages.indexOf(d.status);
+        return `
+        <div class="delivery-card">
+          <div class="delivery-top">
+            <div class="delivery-info">
+              <div class="items">${d.items}</div>
+              <div class="meta">เลขพัสดุ: ${d.trackingNo} · ${d.courier}<br>อัปเดตล่าสุด: ${d.updatedLabel}</div>
+            </div>
+            <span class="delivery-status-badge ${d.status === 'delivered' ? 'delivered' : ''}">${deliveryStageLabel[d.status]}</span>
+          </div>
+          <div class="stepper">
+            ${deliveryStages.map((s,i) => `
+              ${i > 0 ? `<div class="step-connector ${i <= idx ? 'filled' : ''}"></div>` : ''}
+              <div class="step-node ${i <= idx ? 'filled' : ''}">${i < idx ? '✓' : i+1}</div>
+            `).join('')}
+          </div>
+          <div class="step-labels">
+            ${deliveryStages.map((s,i) => `<span class="${i <= idx ? 'filled' : ''}">${deliveryStageShort[s]}</span>`).join('')}
+          </div>
+        </div>`;
+      }).join('');
+    }
+  }
+  function updateLastDeliverySummary(){
+    const row = document.getElementById('lastDeliveryRow');
+    if(!row) return;
+    const mineList = deliveries.filter(d => d.mine);
+    if(mineList.length === 0){ row.textContent = 'ยังไม่มีการจัดส่ง'; return; }
+    const active = mineList.find(d => d.status !== 'delivered') || mineList[mineList.length - 1];
+    row.textContent = deliveryStageLabel[active.status];
+  }
+  renderDeliveries();
+  updateLastDeliverySummary();
+
+  modalClose.addEventListener('click', closeModal);
+  loginModal.addEventListener('click', (e)=>{ if(e.target === loginModal) closeModal(); });
+  document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape' && loginModal.classList.contains('open')) closeModal(); });
+
+  loginForm.addEventListener('submit', (e)=>{
+    e.preventDefault();
+    const email = document.getElementById('loginEmail').value;
+    const name = email ? email.split('@')[0] : 'คุณสมาชิก';
+    goToDashboard(name);
+  });
+  lineLoginBtn.addEventListener('click', ()=>{
+    goToDashboard('คุณสมาชิก');
+  });
+  const fbLoginBtn = document.getElementById('fbLoginBtn');
+  const googleLoginBtn = document.getElementById('googleLoginBtn');
+  if(fbLoginBtn) fbLoginBtn.addEventListener('click', ()=> goToDashboard('คุณสมาชิก'));
+  if(googleLoginBtn) googleLoginBtn.addEventListener('click', ()=> goToDashboard('คุณสมาชิก'));
+  logoutBtn.addEventListener('click', backToSite);
+
+  // Booking modal
+  const bookBtn = document.getElementById('bookBtn');
+  const bookingModal = document.getElementById('bookingModal');
+  const bookingClose = document.getElementById('bookingClose');
+  const bookingState = { doctor:null, doctorId:null, price:0, duration:0, dateLabel:null, time:null, slip:null };
+
+  function openBookingModal(){
+    bookingModal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    goToBookingStep(1);
+  }
+  function closeBookingModal(){
+    bookingModal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  bookBtn.addEventListener('click', (e)=>{ e.preventDefault(); openBookingModal(); });
+  bookingClose.addEventListener('click', closeBookingModal);
+  bookingModal.addEventListener('click', (e)=>{ if(e.target === bookingModal) closeBookingModal(); });
+
+  function goToBookingStep(n){
+    document.querySelectorAll('.booking-step').forEach(s=>{
+      s.classList.toggle('active', s.dataset.step == n);
+    });
+    document.querySelectorAll('.step-dot').forEach(d=>{
+      const dn = parseInt(d.dataset.dot);
+      d.classList.toggle('active', dn === n);
+      d.classList.toggle('done', dn < n);
+    });
+    if(n === 3){
+      const payAmount = document.getElementById('payAmount');
+      if(payAmount) payAmount.textContent = '฿' + (bookingState.price || 0).toLocaleString('th-TH') + '.00';
+    }
+  }
+
+  // Doctors: shared data source (drives both booking step 1 and admin settings)
+  let doctorsData = [
+    { id:1, avatarInitials:'อร', name:'พญ. อารียา สุขสวัสดิ์', spec:'เวชศาสตร์ครอบครัว', status:'book', rating:4.9, reviews:152, price:990, duration:20,
+      promo1Label:'ปรึกษาครั้งแรกลด 15%', promo1Code:'RITZ15', promo2Label:'ส่วนลดค่าปรึกษา 10%', promo2Code:'RITZ10',
+      badges:['🏥','🩹','💊'], badgeMore:2 },
+    { id:2, avatarInitials:'ธก', name:'นพ. ธนกร วิริยะ', spec:'อายุรกรรม', status:'now', rating:4.8, reviews:98, price:790, duration:15,
+      promo1Label:'ปรึกษาครั้งแรกลด 15%', promo1Code:'RITZ15', promo2Label:'ส่วนลดค่าปรึกษา 10%', promo2Code:'RITZ10',
+      badges:['🏥','🛡️'], badgeMore:3 },
+    { id:3, avatarInitials:'ปด', name:'พญ. ปิยะดา เจริญพร', spec:'โภชนศาสตร์คลินิก', status:'book', rating:5.0, reviews:61, price:890, duration:20,
+      promo1Label:'ปรึกษาครั้งแรกลด 15%', promo1Code:'RITZ15', promo2Label:'ส่วนลดค่าปรึกษา 10%', promo2Code:'RITZ10',
+      badges:['🥗','🏥'], badgeMore:2 }
+  ];
+  let doctorIdCounter = 4;
+
+  function renderDoctorCards(){
+    const container = document.getElementById('doctorCardsContainer');
+    if(!container) return;
+    container.innerHTML = doctorsData.map(d => `
+      <div class="doc-card" data-id="${d.id}">
+        <div class="doc-top">
+          <div class="doc-avatar">${d.avatarInitials}</div>
+          <div class="doc-name-wrap">
+            <div class="doc-name">${d.name}</div>
+            <div class="doc-spec">${d.spec}</div>
+            <div class="doc-status ${d.status === 'now' ? 'now' : 'book'}"><span class="dot"></span>${d.status === 'now' ? 'พร้อมให้บริการทันที' : 'พร้อมนัดหมายล่วงหน้า'}</div>
+          </div>
+          <div class="doc-heart">♡</div>
+        </div>
+        <div class="doc-rating"><span class="star">★</span> ${Number(d.rating).toFixed(1)} (${d.reviews}) · <span class="link">ดูประวัติ ›</span></div>
+        ${d.promo1Label ? `<div class="doc-promo"><span class="tag">🎟️</span> ${d.promo1Label} <span class="code">Code: ${d.promo1Code}</span></div>` : ''}
+        ${d.promo2Label ? `<div class="doc-promo"><span class="tag">🎟️</span> ${d.promo2Label} <span class="code">Code: ${d.promo2Code}</span></div>` : ''}
+        <div class="doc-badges">
+          ${(d.badges||[]).map(b=>`<div class="doc-badge-icon">${b}</div>`).join('')}
+          ${d.badgeMore ? `<span class="doc-badge-more">+${d.badgeMore}</span>` : ''}
+          <div class="doc-price">฿${d.price}<br><small>/ ${d.duration} นาที</small></div>
+        </div>
+        <button class="doc-cta ${d.status === 'now' ? 'cta-now' : 'cta-book'}" data-id="${d.id}">${d.status === 'now' ? '<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg> ปรึกษาทันที' : '<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg> นัดหมายล่วงหน้า'}</button>
+      </div>
+    `).join('');
+  }
+  renderDoctorCards();
+
+  // Step 1: doctor select (event delegation so it survives re-renders from admin settings)
+  const toStep2 = document.getElementById('toStep2');
+  document.getElementById('doctorCardsContainer').addEventListener('click', (e)=>{
+    const heart = e.target.closest('.doc-heart');
+    if(heart){
+      heart.classList.toggle('liked');
+      heart.textContent = heart.classList.contains('liked') ? '♥' : '♡';
+      return;
+    }
+    const ratingLink = e.target.closest('.doc-rating .link');
+    if(ratingLink){
+      const cardEl = ratingLink.closest('.doc-card');
+      const d = doctorsData.find(x => x.id === parseInt(cardEl.dataset.id));
+      if(d) openDoctorProfile(d);
+      return;
+    }
+    const card = e.target.closest('.doc-card');
+    if(!card) return;
+    const doc = doctorsData.find(d => d.id === parseInt(card.dataset.id));
+    if(!doc) return;
+    document.querySelectorAll('#doctorCardsContainer .doc-card').forEach(c=>c.classList.remove('selected'));
+    card.classList.add('selected');
+    bookingState.doctor = doc.name;
+    bookingState.doctorId = doc.id;
+    bookingState.price = doc.price;
+    bookingState.duration = doc.duration;
+    toStep2.disabled = false;
+    if(e.target.closest('.doc-cta')) goToBookingStep(2);
+  });
+  toStep2.addEventListener('click', ()=> goToBookingStep(2));
+  document.getElementById('backStep1').addEventListener('click', ()=> goToBookingStep(1));
+
+  // Step 2: date + time
+  const dateScroller = document.getElementById('dateScroller');
+  const dayNames = ['อา','จ','อ','พ','พฤ','ศ','ส'];
+  const today = new Date();
+  for(let i=1;i<=6;i++){
+    const d = new Date(today); d.setDate(today.getDate()+i);
+    const pill = document.createElement('div');
+    pill.className = 'date-pill';
+    pill.innerHTML = `<div>${dayNames[d.getDay()]}</div><div class="d">${d.getDate()}</div>`;
+    pill.dataset.label = `${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()+543}`;
+    dateScroller.appendChild(pill);
+  }
+  const toStep3 = document.getElementById('toStep3');
+  function checkStep2(){ toStep3.disabled = !(bookingState.dateLabel && bookingState.time); }
+  dateScroller.addEventListener('click', (e)=>{
+    const pill = e.target.closest('.date-pill');
+    if(!pill) return;
+    document.querySelectorAll('.date-pill').forEach(p=>p.classList.remove('selected'));
+    pill.classList.add('selected');
+    bookingState.dateLabel = pill.dataset.label;
+    checkStep2();
+  });
+  document.getElementById('slotGrid').addEventListener('click', (e)=>{
+    const btn = e.target.closest('.slot-btn');
+    if(!btn) return;
+    document.querySelectorAll('.slot-btn').forEach(b=>b.classList.remove('selected'));
+    btn.classList.add('selected');
+    bookingState.time = btn.dataset.time;
+    checkStep2();
+  });
+  toStep3.addEventListener('click', ()=> goToBookingStep(3));
+  document.getElementById('backStep2').addEventListener('click', ()=> goToBookingStep(2));
+
+  // Step 3: upload slip
+  const slipInput = document.getElementById('slipInput');
+  const uploadBox = document.getElementById('uploadBox');
+  const uploadContent = document.getElementById('uploadContent');
+  const toStep4 = document.getElementById('toStep4');
+  slipInput.addEventListener('change', ()=>{
+    const file = slipInput.files[0];
+    if(!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev)=>{
+      bookingState.slip = ev.target.result;
+      uploadContent.innerHTML = `<img src="${ev.target.result}" alt="สลิปการโอนเงิน"><div>${file.name}</div>`;
+      uploadBox.classList.add('has-file');
+      toStep4.disabled = false;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  // Step 4: confirm
+  toStep4.addEventListener('click', ()=>{
+    document.getElementById('sumDoctor').textContent = bookingState.doctor || '–';
+    document.getElementById('sumDate').textContent = bookingState.dateLabel || '–';
+    document.getElementById('sumTime').textContent = bookingState.time ? bookingState.time + ' น.' : '–';
+    document.getElementById('sumAmount').textContent = '฿' + (bookingState.price || 0).toLocaleString('th-TH') + '.00';
+    appointments.push({
+      id: apptIdCounter++,
+      mine:true,
+      patientName: (dashUserName && dashUserName.textContent) || 'คุณสมาชิก',
+      doctor: bookingState.doctor,
+      doctorId: bookingState.doctorId,
+      price: bookingState.price,
+      duration: bookingState.duration,
+      dateLabel: bookingState.dateLabel,
+      time: bookingState.time,
+      status: 'pending_payment',
+      slip: bookingState.slip
+    });
+    renderAppointments();
+    updateNextApptSummary();
+    if(typeof renderAdminList === 'function') renderAdminList();
+    goToBookingStep(4);
+  });
+  document.getElementById('bookingDone').addEventListener('click', closeBookingModal);
+
+  // Doctor profile modal ("ดูประวัติ")
+  const doctorProfileModal = document.getElementById('doctorProfileModal');
+  const profileClose = document.getElementById('profileClose');
+  let profileDoctorId = null;
+  function openDoctorProfile(doc){
+    profileDoctorId = doc.id;
+    document.getElementById('profileAvatar').textContent = doc.avatarInitials;
+    document.getElementById('profileName').textContent = doc.name;
+    document.getElementById('profileSpec').textContent = doc.spec;
+    document.getElementById('profileRating').innerHTML = `<span class="star">★</span> ${Number(doc.rating).toFixed(1)} (${doc.reviews} รีวิว)`;
+    document.getElementById('profileBio').textContent = `${doc.name} เชี่ยวชาญด้าน${doc.spec} ให้คำปรึกษาผ่านวิดีโอคอลและติดตามผลอย่างต่อเนื่อง มุ่งเน้นแผนการดูแลที่เหมาะกับไลฟ์สไตล์ของผู้ป่วยแต่ละคน`;
+    doctorProfileModal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeDoctorProfile(){
+    doctorProfileModal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  profileClose.addEventListener('click', closeDoctorProfile);
+  doctorProfileModal.addEventListener('click', (e)=>{ if(e.target === doctorProfileModal) closeDoctorProfile(); });
+  document.getElementById('profileSelectBtn').addEventListener('click', ()=>{
+    const doc = doctorsData.find(d => d.id === profileDoctorId);
+    if(!doc) return;
+    document.querySelectorAll('#doctorCardsContainer .doc-card').forEach(c=>c.classList.remove('selected'));
+    const card = document.querySelector(`#doctorCardsContainer .doc-card[data-id="${doc.id}"]`);
+    if(card) card.classList.add('selected');
+    bookingState.doctor = doc.name;
+    bookingState.doctorId = doc.id;
+    bookingState.price = doc.price;
+    bookingState.duration = doc.duration;
+    toStep2.disabled = false;
+    closeDoctorProfile();
+    goToBookingStep(2);
+  });
+
+  // Info modal (footer links, forgot password, etc.)
+  const infoModal = document.getElementById('infoModal');
+  const infoClose = document.getElementById('infoClose');
+  const infoTitle = document.getElementById('infoTitle');
+  const infoBody = document.getElementById('infoBody');
+  function openInfoModal(title, body){
+    infoTitle.textContent = title;
+    infoBody.textContent = body;
+    infoModal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeInfoModal(){
+    infoModal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.querySelectorAll('.js-info-link').forEach(el=>{
+    el.addEventListener('click', (e)=>{
+      e.preventDefault();
+      openInfoModal(el.dataset.title || '', el.dataset.body || '');
+    });
+  });
+  infoClose.addEventListener('click', closeInfoModal);
+  infoModal.addEventListener('click', (e)=>{ if(e.target === infoModal) closeInfoModal(); });
+
+  // Quiz
+  const quizModal = document.getElementById('quizModal');
+  const quizClose = document.getElementById('quizClose');
+  const quizState = { goal:null, activity:null, duration:null };
+
+  function goToQuizStep(n){
+    quizModal.querySelectorAll('.booking-step').forEach(s=>{
+      s.classList.toggle('active', s.dataset.qstep == n);
+    });
+    quizModal.querySelectorAll('.step-dot').forEach(d=>{
+      const dn = parseInt(d.dataset.qdot);
+      d.classList.toggle('active', dn === n);
+      d.classList.toggle('done', dn < n);
+    });
+  }
+  function openQuizModal(){
+    quizState.goal = null; quizState.activity = null; quizState.duration = null;
+    quizModal.querySelectorAll('.quiz-opt').forEach(o=>o.classList.remove('selected'));
+    goToQuizStep(1);
+    quizModal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeQuizModal(){
+    quizModal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.querySelectorAll('.js-open-quiz').forEach(el=>{
+    el.addEventListener('click', (e)=>{ e.preventDefault(); openQuizModal(); });
+  });
+  quizClose.addEventListener('click', closeQuizModal);
+  quizModal.addEventListener('click', (e)=>{ if(e.target === quizModal) closeQuizModal(); });
+
+  quizModal.querySelectorAll('.quiz-opt').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const q = btn.dataset.q;
+      quizState[q] = btn.dataset.value;
+      btn.closest('.booking-step').querySelectorAll('.quiz-opt').forEach(o=>o.classList.remove('selected'));
+      btn.classList.add('selected');
+      setTimeout(()=>{
+        if(q === 'goal') goToQuizStep(2);
+        else if(q === 'activity') goToQuizStep(3);
+        else if(q === 'duration'){
+          document.getElementById('quizSumGoal').textContent = quizState.goal;
+          document.getElementById('quizSumActivity').textContent = quizState.activity;
+          document.getElementById('quizSumDuration').textContent = quizState.duration;
+          goToQuizStep(4);
+        }
+      }, 250);
+    });
+  });
+  document.getElementById('quizToLogin').addEventListener('click', ()=>{
+    closeQuizModal();
+    openModal();
+  });
+
+  // Chat with doctor
+  const chatBtn = document.getElementById('chatBtn');
+  const chatModal = document.getElementById('chatModal');
+  const chatClose = document.getElementById('chatClose');
+  const chatBody = document.getElementById('chatBody');
+  const chatInput = document.getElementById('chatInput');
+  const chatSend = document.getElementById('chatSend');
+  let chatStarted = false;
+
+  function addChatMsg(text, dir){
+    const msg = document.createElement('div');
+    msg.className = 'chat-msg ' + dir;
+    msg.textContent = text;
+    chatBody.appendChild(msg);
+    chatBody.scrollTop = chatBody.scrollHeight;
+  }
+  function openChat(){
+    chatModal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    if(!chatStarted){
+      chatStarted = true;
+      addChatMsg('สวัสดีค่ะ มีอะไรให้ทีมแพทย์ The Ritz Clinic ช่วยเหลือไหมคะ 😊', 'in');
+    }
+    chatInput.focus();
+  }
+  function closeChat(){
+    chatModal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function sendChatMsg(){
+    const text = chatInput.value.trim();
+    if(!text) return;
+    addChatMsg(text, 'out');
+    chatInput.value = '';
+    setTimeout(()=>{
+      addChatMsg('ได้รับข้อความแล้วค่ะ ทีมแพทย์จะดูอาการและตอบกลับภายในไม่กี่นาทีนะคะ', 'in');
+    }, 900);
+  }
+  chatBtn.addEventListener('click', (e)=>{ e.preventDefault(); openChat(); });
+  chatClose.addEventListener('click', closeChat);
+  chatModal.addEventListener('click', (e)=>{ if(e.target === chatModal) closeChat(); });
+  chatSend.addEventListener('click', sendChatMsg);
+  chatInput.addEventListener('keydown', (e)=>{ if(e.key === 'Enter') sendChatMsg(); });
+
+  // Patient app: bottom nav
+  const bottomChatBtn = document.getElementById('bottomChatBtn');
+  if(bottomChatBtn) bottomChatBtn.addEventListener('click', openChat);
+  const bnHomeBtn = document.getElementById('bnHomeBtn');
+  if(bnHomeBtn) bnHomeBtn.addEventListener('click', ()=> window.scrollTo({ top:0, behavior:'smooth' }));
+  document.querySelectorAll('.app-bottom-nav .bn-item').forEach(item=>{
+    item.addEventListener('click', ()=>{
+      document.querySelectorAll('.app-bottom-nav .bn-item').forEach(i=>i.classList.remove('active'));
+      item.classList.add('active');
+    });
+  });
+
+  // ===== STAFF / ADMIN BACKEND =====
+  const staffLinkBtn = document.getElementById('staffLinkBtn');
+  const staffLoginModal = document.getElementById('staffLoginModal');
+  const staffModalClose = document.getElementById('staffModalClose');
+  const staffLoginForm = document.getElementById('staffLoginForm');
+  const backToPatientLogin = document.getElementById('backToPatientLogin');
+  const adminView = document.getElementById('adminView');
+  const adminUserName = document.getElementById('adminUserName');
+  const backToSiteBtn = document.getElementById('backToSiteBtn');
+  const adminLogoutBtn = document.getElementById('adminLogoutBtn');
+  const adminList = document.getElementById('adminList');
+  const adminTabs = document.getElementById('adminTabs');
+  let isStaffLoggedIn = false;
+  let staffName = 'คุณหมอ';
+  let adminFilter = 'all';
+
+  function openStaffModal(){
+    staffLoginModal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeStaffModal(){
+    staffLoginModal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  staffLinkBtn.addEventListener('click', ()=>{
+    if(isStaffLoggedIn){ goToAdminDashboard(); }
+    else { openStaffModal(); }
+  });
+  staffModalClose.addEventListener('click', closeStaffModal);
+  staffLoginModal.addEventListener('click', (e)=>{ if(e.target === staffLoginModal) closeStaffModal(); });
+  backToPatientLogin.addEventListener('click', (e)=>{
+    e.preventDefault();
+    closeStaffModal();
+    openModal();
+  });
+  let staffLoginHandled = false;
+  function handleStaffLogin(){
+    if(staffLoginHandled) return;
+    staffLoginHandled = true;
+    setTimeout(()=>{ staffLoginHandled = false; }, 300);
+    const email = document.getElementById('staffEmail').value;
+    staffName = email ? ('นพ./พญ. ' + email.split('@')[0]) : 'คุณหมอ';
+    isStaffLoggedIn = true;
+    closeStaffModal();
+    goToAdminDashboard();
+  }
+  staffLoginForm.addEventListener('submit', (e)=>{
+    e.preventDefault();
+    handleStaffLogin();
+  });
+  document.getElementById('staffSubmitBtn').addEventListener('click', (e)=>{
+    e.preventDefault();
+    handleStaffLogin();
+  });
+
+  function goToAdminDashboard(){
+    siteView.style.display = 'none';
+    dashboardView.style.display = 'none';
+    adminView.style.display = 'block';
+    adminUserName.textContent = staffName;
+    window.scrollTo(0,0);
+    renderAdminList();
+  }
+  backToSiteBtn.addEventListener('click', ()=>{
+    adminView.style.display = 'none';
+    siteView.style.display = '';
+    window.scrollTo(0,0);
+  });
+  adminLogoutBtn.addEventListener('click', ()=>{
+    isStaffLoggedIn = false;
+    adminView.style.display = 'none';
+    siteView.style.display = '';
+    window.scrollTo(0,0);
+  });
+
+  adminTabs.addEventListener('click', (e)=>{
+    const tab = e.target.closest('.admin-tab');
+    if(!tab) return;
+    adminTabs.querySelectorAll('.admin-tab').forEach(t=>t.classList.remove('active'));
+    tab.classList.add('active');
+    adminFilter = tab.dataset.filter;
+    renderAdminList();
+  });
+
+  // Section toggle: คิวและนัดหมาย / การจัดส่งยา / ตั้งค่าแพทย์
+  const adminSectionTabs = document.getElementById('adminSectionTabs');
+  const adminQueueSection = document.getElementById('adminQueueSection');
+  const adminDeliverySection = document.getElementById('adminDeliverySection');
+  const adminSettingsSection = document.getElementById('adminSettingsSection');
+  adminSectionTabs.addEventListener('click', (e)=>{
+    const tab = e.target.closest('.admin-tab');
+    if(!tab) return;
+    adminSectionTabs.querySelectorAll('.admin-tab').forEach(t=>t.classList.remove('active'));
+    tab.classList.add('active');
+    const section = tab.dataset.section;
+    adminQueueSection.style.display = section === 'queue' ? '' : 'none';
+    adminDeliverySection.style.display = section === 'delivery' ? '' : 'none';
+    adminSettingsSection.style.display = section === 'settings' ? '' : 'none';
+    if(section === 'settings') renderDoctorSettings();
+    if(section === 'delivery') renderAdminDeliveries();
+  });
+
+  // Delivery management (staff backend)
+  const adminDeliveryList = document.getElementById('adminDeliveryList');
+
+  function renderAdminDeliveries(){
+    document.getElementById('statDelivPreparing').textContent = deliveries.filter(d => d.status === 'preparing' || d.status === 'packed').length;
+    document.getElementById('statDelivTransit').textContent = deliveries.filter(d => d.status === 'shipped' || d.status === 'out_for_delivery').length;
+    document.getElementById('statDelivDone').textContent = deliveries.filter(d => d.status === 'delivered').length;
+
+    adminDeliveryList.innerHTML = deliveries.slice().reverse().map(d => {
+      const idx = deliveryStages.indexOf(d.status);
+      const isLast = idx === deliveryStages.length - 1;
+      return `
+      <div class="delivery-admin-row" data-id="${d.id}">
+        <div class="delivery-admin-info">
+          <div class="pname">${d.patientName}</div>
+          <div class="meta">${d.items} · อัปเดตล่าสุด ${d.updatedLabel}</div>
+        </div>
+        <span class="appt-status ${d.status === 'delivered' ? 'done' : 'upcoming'}">${deliveryStageLabel[d.status]}</span>
+        <div class="delivery-track-inputs">
+          <input type="text" data-field="courier" value="${d.courier}" placeholder="ขนส่ง">
+          <input type="text" data-field="trackingNo" value="${d.trackingNo}" placeholder="เลขพัสดุ">
+          <button class="admin-btn" data-action="save-tracking" data-id="${d.id}">บันทึก</button>
+        </div>
+        <div class="delivery-admin-actions">
+          <button class="admin-btn approve" data-action="advance-delivery" data-id="${d.id}" ${isLast ? 'disabled style="opacity:.4;cursor:not-allowed;"' : ''}>ถัดไป: ${isLast ? '-' : deliveryStageLabel[deliveryStages[idx+1]]}</button>
+        </div>
+      </div>`;
+    }).join('');
+
+    adminDeliveryList.querySelectorAll('[data-action="advance-delivery"]').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const id = parseInt(btn.dataset.id);
+        const d = deliveries.find(x => x.id === id);
+        if(!d) return;
+        const idx = deliveryStages.indexOf(d.status);
+        if(idx < deliveryStages.length - 1){
+          d.status = deliveryStages[idx+1];
+          d.updatedLabel = 'เมื่อสักครู่';
+          renderAdminDeliveries();
+          renderDeliveries();
+          updateLastDeliverySummary();
+        }
+      });
+    });
+    adminDeliveryList.querySelectorAll('[data-action="save-tracking"]').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const id = parseInt(btn.dataset.id);
+        const d = deliveries.find(x => x.id === id);
+        const row = btn.closest('.delivery-admin-row');
+        if(!d || !row) return;
+        row.querySelectorAll('[data-field]').forEach(inp=>{ d[inp.dataset.field] = inp.value; });
+        renderAdminDeliveries();
+      });
+    });
+  }
+
+  // Doctor settings management
+  const doctorSettingsList = document.getElementById('doctorSettingsList');
+  const addDoctorBtn = document.getElementById('addDoctorBtn');
+
+  function renderDoctorSettings(){
+    doctorSettingsList.innerHTML = doctorsData.map(d => `
+      <div class="doc-setting-row" data-id="${d.id}">
+        <div class="doc-setting-top">
+          <div class="doc-setting-info">
+            <div class="doc-setting-avatar">${d.avatarInitials || '?'}</div>
+            <div>
+              <div class="doc-setting-name">${d.name || '(ยังไม่ตั้งชื่อ)'}</div>
+              <div class="doc-setting-meta">${d.spec || '-'} · ฿${d.price}/${d.duration} นาที · ${d.status === 'now' ? 'พร้อมทันที' : 'นัดล่วงหน้า'}</div>
+            </div>
+          </div>
+          <div class="doc-setting-actions">
+            <button class="admin-btn" data-action="edit-doctor" data-id="${d.id}">แก้ไข</button>
+            <button class="admin-btn reject" data-action="delete-doctor" data-id="${d.id}">ลบ</button>
+          </div>
+        </div>
+        <div class="doc-edit-form" id="editForm-${d.id}">
+          <div class="doc-edit-grid">
+            <div class="field"><label>ชื่อแพทย์</label><input type="text" data-field="name" value="${d.name || ''}"></div>
+            <div class="field"><label>สาขา</label><input type="text" data-field="spec" value="${d.spec || ''}"></div>
+            <div class="field"><label>ชื่อย่อ (แสดงในวงกลม)</label><input type="text" data-field="avatarInitials" value="${d.avatarInitials || ''}" maxlength="3"></div>
+            <div class="field">
+              <label>สถานะ</label>
+              <select data-field="status">
+                <option value="book" ${d.status === 'book' ? 'selected' : ''}>พร้อมนัดหมายล่วงหน้า</option>
+                <option value="now" ${d.status === 'now' ? 'selected' : ''}>พร้อมให้บริการทันที</option>
+              </select>
+            </div>
+            <div class="field"><label>ราคา (บาท)</label><input type="number" data-field="price" value="${d.price}"></div>
+            <div class="field"><label>ระยะเวลา (นาที)</label><input type="number" data-field="duration" value="${d.duration}"></div>
+            <div class="field"><label>คะแนนรีวิว</label><input type="number" step="0.1" min="0" max="5" data-field="rating" value="${d.rating}"></div>
+            <div class="field"><label>จำนวนรีวิว</label><input type="number" data-field="reviews" value="${d.reviews}"></div>
+            <div class="field full"><label>ข้อความโปรโมชัน 1</label><input type="text" data-field="promo1Label" value="${d.promo1Label || ''}" placeholder="เช่น ปรึกษาครั้งแรกลด 15%"></div>
+            <div class="field"><label>โค้ดโปรโมชัน 1</label><input type="text" data-field="promo1Code" value="${d.promo1Code || ''}"></div>
+            <div class="field full"><label>ข้อความโปรโมชัน 2</label><input type="text" data-field="promo2Label" value="${d.promo2Label || ''}" placeholder="เช่น ส่วนลดค่าปรึกษา 10%"></div>
+            <div class="field"><label>โค้ดโปรโมชัน 2</label><input type="text" data-field="promo2Code" value="${d.promo2Code || ''}"></div>
+            <div class="field"><label>ไอคอน Badge (เว้นวรรคคั่น)</label><input type="text" data-field="badgesText" value="${(d.badges||[]).join(' ')}" placeholder="🏥 🩹 💊"></div>
+            <div class="field"><label>จำนวน Badge เพิ่มเติม (+N)</label><input type="number" min="0" data-field="badgeMore" value="${d.badgeMore || 0}"></div>
+          </div>
+          <div class="booking-nav">
+            <button class="btn btn-ghost" data-action="cancel-edit" data-id="${d.id}">ยกเลิก</button>
+            <button class="btn btn-primary" data-action="save-doctor" data-id="${d.id}">บันทึก</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  doctorSettingsList.addEventListener('click', (e)=>{
+    const btn = e.target.closest('[data-action]');
+    if(!btn) return;
+    const id = parseInt(btn.dataset.id);
+    const action = btn.dataset.action;
+
+    if(action === 'edit-doctor'){
+      document.querySelectorAll('.doc-edit-form').forEach(f => f.classList.remove('open'));
+      document.getElementById('editForm-' + id).classList.add('open');
+    }
+    if(action === 'cancel-edit'){
+      document.getElementById('editForm-' + id).classList.remove('open');
+    }
+    if(action === 'delete-doctor'){
+      if(confirm('ยืนยันการลบแพทย์ท่านนี้ออกจากระบบ?')){
+        doctorsData = doctorsData.filter(d => d.id !== id);
+        renderDoctorSettings();
+        renderDoctorCards();
+      }
+    }
+    if(action === 'save-doctor'){
+      const doc = doctorsData.find(d => d.id === id);
+      if(!doc) return;
+      const form = document.getElementById('editForm-' + id);
+      form.querySelectorAll('[data-field]').forEach(inp=>{
+        const field = inp.dataset.field;
+        if(['price','duration','reviews','badgeMore'].includes(field)) doc[field] = parseInt(inp.value) || 0;
+        else if(field === 'rating') doc[field] = parseFloat(inp.value) || 0;
+        else if(field === 'badgesText') doc.badges = inp.value.split(/\s+/).map(s=>s.trim()).filter(Boolean);
+        else doc[field] = inp.value;
+      });
+      renderDoctorSettings();
+      renderDoctorCards();
+    }
+  });
+
+  addDoctorBtn.addEventListener('click', ()=>{
+    const newDoc = {
+      id: doctorIdCounter++, avatarInitials:'ใหม่', name:'แพทย์คนใหม่', spec:'ระบุสาขา',
+      status:'book', rating:5.0, reviews:0, price:990, duration:20,
+      promo1Label:'', promo1Code:'', promo2Label:'', promo2Code:'', badges:['🏥'], badgeMore:0
+    };
+    doctorsData.push(newDoc);
+    renderDoctorSettings();
+    renderDoctorCards();
+    const form = document.getElementById('editForm-' + newDoc.id);
+    form.classList.add('open');
+    form.scrollIntoView({ behavior:'smooth', block:'center' });
+  });
+
+  function renderAdminList(){
+    document.getElementById('statUpcoming').textContent = appointments.filter(a=>a.status==='upcoming').length;
+    document.getElementById('statPending').textContent = appointments.filter(a=>a.status==='pending_payment').length;
+    document.getElementById('statDone').textContent = appointments.filter(a=>a.status==='done').length;
+    document.getElementById('statRevenue').textContent = appointments
+      .filter(a=>a.status==='upcoming'||a.status==='done')
+      .reduce((sum,a)=> sum + (a.price || 0), 0)
+      .toLocaleString('th-TH');
+
+    const filtered = adminFilter === 'all' ? appointments : appointments.filter(a => a.status === adminFilter);
+    if(filtered.length === 0){
+      adminList.innerHTML = '<div class="admin-empty">ไม่มีรายการในหมวดนี้</div>';
+      return;
+    }
+    adminList.innerHTML = filtered.slice().reverse().map(a => `
+      <div class="admin-card-row">
+        <div class="admin-info">
+          <div class="admin-avatar">${(a.patientName||'?').replace('คุณ','').slice(0,2)}</div>
+          <div>
+            <div class="pname">${a.patientName}</div>
+            <div class="meta">${a.doctor} · ${a.dateLabel} ${a.time} น.</div>
+          </div>
+        </div>
+        ${a.slip ? `<img src="${a.slip}" class="admin-slip-thumb" data-slip="${a.id}" alt="สลิป">` : `<span class="admin-slip-none">ไม่มีสลิป</span>`}
+        <span class="appt-status ${a.status}">${statusLabel[a.status]}</span>
+        <div class="admin-actions">
+          ${a.status === 'pending_payment' ? `
+            <button class="admin-btn approve" data-action="approve" data-id="${a.id}">อนุมัติ</button>
+            <button class="admin-btn reject" data-action="reject" data-id="${a.id}">ปฏิเสธ</button>
+          ` : ''}
+          ${a.status === 'upcoming' ? `
+            <button class="admin-btn done" data-action="done" data-id="${a.id}">ทำเครื่องหมายเสร็จสิ้น</button>
+            <button class="admin-btn reject" data-action="reject" data-id="${a.id}">ยกเลิก</button>
+          ` : ''}
+        </div>
+      </div>
+    `).join('');
+
+    adminList.querySelectorAll('[data-action]').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const id = parseInt(btn.dataset.id);
+        const appt = appointments.find(a => a.id === id);
+        if(!appt) return;
+        const action = btn.dataset.action;
+        if(action === 'approve') appt.status = 'upcoming';
+        if(action === 'reject') appt.status = 'cancelled';
+        if(action === 'done') appt.status = 'done';
+        renderAdminList();
+        renderAppointments();
+        updateNextApptSummary();
+      });
+    });
+    adminList.querySelectorAll('.admin-slip-thumb').forEach(img=>{
+      img.addEventListener('click', ()=>{
+        document.getElementById('slipPreviewImg').src = img.src;
+        document.getElementById('slipPreviewOverlay').classList.add('open');
+      });
+    });
+  }
+
+  document.getElementById('slipPreviewClose').addEventListener('click', ()=>{
+    document.getElementById('slipPreviewOverlay').classList.remove('open');
+  });
+  document.getElementById('slipPreviewOverlay').addEventListener('click', (e)=>{
+    if(e.target.id === 'slipPreviewOverlay') e.currentTarget.classList.remove('open');
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "willow-ritz-clinic",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "build:sites": "opennextjs-cloudflare build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "next": "16.3.1",
+    "react": "19.1.1",
+    "react-dom": "19.1.1"
+  },
+  "devDependencies": {
+    "@opennextjs/cloudflare": "1.20.2",
+    "@playwright/test": "^1.62.1",
+    "wrangler": "4.125.0"
+  }
+}
